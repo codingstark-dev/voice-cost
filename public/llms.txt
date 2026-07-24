@@ -2,7 +2,7 @@
 
 > Voice OSS is an open, source-linked Voice AI cost calculator, pricing research site, framework directory, and platform-alternatives guide by Himanshu Maurya (codingstark). The canonical domain is https://voice.oss.codes.
 
-Public pricing data is a dated snapshot, currently verified 2026-07-24. Treat calculator results as planning estimates, not vendor quotes. Follow the primary-source links on each page before making a purchase or architecture decision.
+Public pricing data is a dated snapshot, currently verified 2026-07-25. Treat calculator results as planning estimates, not vendor quotes. Follow the primary-source links on each page before making a purchase or architecture decision.
 
 ## Core tools
 
@@ -23,6 +23,7 @@ Public pricing data is a dated snapshot, currently verified 2026-07-24. Treat ca
 - [Asterisk troubleshooter](https://voice.oss.codes/tools/asterisk-troubleshooter/): Diagnose common SIP, RTP, ARI, and codec symptoms.
 - [Voice AI call-flow builder](https://voice.oss.codes/tools/voice-ai-call-flow-builder/): Design and export a bounded conversation flow.
 - [Voice quality tester](https://voice.oss.codes/tools/voice-quality-tester/): Analyze audio locally for level, clipping, silence, sample rate, and DC offset.
+- [Voice AI Call Doctor](https://voice.oss.codes/tools/voice-ai-call-doctor/): Diagnose common SIP, RTP, codec, ARI, Stasis, ICE, and media WebSocket failures locally in the browser.
 
 ## Research directories
 
@@ -31,6 +32,8 @@ Public pricing data is a dated snapshot, currently verified 2026-07-24. Treat ca
 - [India Voice AI platforms](https://voice.oss.codes/alternatives/regions/india/): India-built and India-first platforms.
 - [United States Voice AI platforms](https://voice.oss.codes/alternatives/regions/united-states/): US-centered developer platforms.
 - [European Voice AI platforms](https://voice.oss.codes/alternatives/regions/europe/): European enterprise platforms.
+- [Voice AI country guides](https://voice.oss.codes/countries/): Cost examples, regulator links, number notes, languages, and launch checks for 29 countries.
+- [Public Voice AI latency benchmarks](https://voice.oss.codes/benchmarks/): Published latency evidence separated by measurement scope and source.
 
 ## Pricing and education
 
@@ -41,6 +44,7 @@ Public pricing data is a dated snapshot, currently verified 2026-07-24. Treat ca
 - [Asterisk Voice AI configuration](https://voice.oss.codes/guides/asterisk-voice-ai-configuration/): PJSIP, dialplan, ARI, RTP, NAT, external media, security, and go-live checks.
 - [Pricing methodology](https://voice.oss.codes/methodology/): Formulas, source policy, inclusions, and exclusions.
 - [Pricing snapshot history](https://voice.oss.codes/pricing/history/): Repository-backed history of dated public pricing assumptions.
+- [Voice AI pricing change tracker](https://voice.oss.codes/pricing/changes/): Filterable current baseline with source links, CSV export, and RSS.
 - [Country compliance guides](https://voice.oss.codes/compliance/): Starting checklists and regulator sources for the US, India, EU, and UK.
 - [Industry call-flow templates](https://voice.oss.codes/templates/): Focused flows, integrations, metrics, and safety boundaries for six use cases.
 

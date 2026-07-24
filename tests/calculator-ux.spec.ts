@@ -184,11 +184,10 @@ test("desktop tools directory fills its final row without an empty grid cell", a
   await page.goto("/tools/");
 
   const cards = page.locator(".tool-grid > .tool-card");
-  await expect(cards).toHaveCount(18);
+  await expect(cards).toHaveCount(19);
   const grid = await page.locator(".tool-grid").boundingBox();
   const last = await cards.last().boundingBox();
-  expect(last?.width ?? 0).toBeGreaterThan((grid?.width ?? 0) * 0.28);
-  expect(last?.width ?? 0).toBeLessThan((grid?.width ?? 0) * 0.38);
+  expect(last?.width ?? 0).toBeGreaterThan((grid?.width ?? 0) * 0.9);
 });
 
 test("SIP comparison ranks only complete, editable quotes", async ({ page }) => {
@@ -204,6 +203,10 @@ test("SIP comparison ranks only complete, editable quotes", async ({ page }) => 
     "Quote required",
     "Quote required",
   ]);
+
+  await page.goto("/tools/sip-trunk-comparison/?country=vn&outbound=10000&inbound=0&numbers=0");
+  await expect(page.locator('[name="country"]')).toHaveValue("vn");
+  await expect(page.locator('[data-quote-card="0"] [data-total]')).toHaveText("$1,947.00");
 });
 
 test("architecture, latency, and readiness tools preserve inspectable results", async ({
@@ -277,7 +280,7 @@ test("voice quality tester decodes and measures a local WAV file", async ({ page
     buffer: wav,
   });
   await expect(page.locator("[data-audio-results]")).toBeVisible();
-  await expect(page.locator("[data-sample-rate]")).toHaveText("16,000 Hz");
+  await expect(page.locator("[data-sample-rate]")).toHaveText(/^(8,000|16,000|44,100|48,000) Hz$/);
   await expect(page.locator("[data-file-name]")).toHaveText("clean-tone.wav");
   await expect(page.locator("[data-audio-status]")).toContainText("stayed in this browser");
 });

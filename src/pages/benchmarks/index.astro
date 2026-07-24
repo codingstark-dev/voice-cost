@@ -1,0 +1,152 @@
+---
+import PageHero from "../../components/PageHero.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import {
+  BENCHMARKS_VERIFIED_AT,
+  benchmarkEvidence,
+  benchmarkScopeLabels,
+} from "../../data/benchmarks";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: "Public Voice AI latency benchmark evidence",
+  description:
+    "A source-linked registry of published Voice AI voice-to-voice, orchestration, and carrier network latency results.",
+  dateModified: BENCHMARKS_VERIFIED_AT,
+  license: "https://opensource.org/license/mit",
+};
+---
+
+<BaseLayout
+  title="Voice AI Latency Benchmark Leaderboard"
+  description="Compare source-linked Voice AI latency benchmarks for Retell, Vapi, Bland, Synthflow, Twilio, LiveKit, SignalWire, and Telnyx by measurement scope."
+  structuredData={structuredData}
+>
+  <PageHero
+    eyebrow="public benchmark registry"
+    title="Compare latency evidence, not one mystery number."
+    description={`Published results grouped by what was actually measured: full voice turns, orchestration paths, or carrier network round trips. Sources checked ${BENCHMARKS_VERIFIED_AT}.`}
+    parent={{ href: "/benchmarks/", label: "benchmarks" }}
+  />
+
+  <section class="section">
+    <SectionHead
+      label="evidence table"
+      title="Keep unlike measurements in separate lanes"
+      description="Lower is faster inside the same scope. Different prompts, models, carriers, regions, endpointing, and test owners can still change the result."
+    />
+    <div class="benchmark-toolbar">
+      <label class="field">
+        <span class="field-label">Measurement scope</span>
+        <select data-benchmark-filter>
+          <option value="all">All scopes</option>
+          {Object.entries(benchmarkScopeLabels).map(([value, label]) => (
+            <option value={value}>{label}</option>
+          ))}
+        </select>
+      </label>
+      <button class="button" type="button" data-benchmark-download>Download CSV</button>
+    </div>
+
+    <div class="benchmark-groups">
+      {Object.entries(benchmarkScopeLabels).map(([scope, label]) => (
+        <section class="benchmark-group" data-benchmark-group={scope}>
+          <header>
+            <span class="section-label">{label}</span>
+            <h2>{scope === "carrier-rtt" ? "Network leg only" : "Published response latency"}</h2>
+          </header>
+          <div class="benchmark-list">
+            {benchmarkEvidence
+              .filter((row) => row.scope === scope)
+              .toSorted((a, b) => a.p50Ms - b.p50Ms)
+              .map((row, index) => (
+                <article class="benchmark-row">
+                  <span class="benchmark-rank">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{row.platform}</h3>
+                    <p>{row.sample}</p>
+                    <span class="evidence-tag">{row.evidence}</span>
+                  </div>
+                  <div class="benchmark-number">
+                    <strong>{row.p50Ms.toLocaleString("en-US")} ms</strong>
+                    <span>published typical / p50</span>
+                  </div>
+                  <div class="benchmark-number">
+                    <strong>{row.p95Ms ? `${row.p95Ms.toLocaleString("en-US")} ms` : "not published"}</strong>
+                    <span>p95</span>
+                  </div>
+                  <details>
+                    <summary>source and caveat</summary>
+                    <p>{row.caveat}</p>
+                    <a class="source-badge" href={row.sourceUrl}>open {row.measuredBy} source ↗</a>
+                  </details>
+                </article>
+              ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="notice">
+      <strong>reproduce it</strong>
+      <span>
+        Use the <a class="text-link" href="/tools/voice-ai-latency-benchmark/">latency benchmark lab</a>
+        to enter your own chronological trace. Procurement should use your carrier, caller region,
+        production model, tools, and concurrency.
+      </span>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { benchmarkEvidence, benchmarkScopeLabels } from "../../data/benchmarks";
+
+  const filter = document.querySelector("[data-benchmark-filter]");
+  const groups = Array.from(document.querySelectorAll<HTMLElement>("[data-benchmark-group]"));
+  if (filter instanceof HTMLSelectElement) {
+    const render = () => {
+      for (const group of groups) {
+        group.hidden = filter.value !== "all" && group.dataset["benchmarkGroup"] !== filter.value;
+      }
+      const params = new URLSearchParams();
+      if (filter.value !== "all") params.set("scope", filter.value);
+      const query = params.toString();
+      window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
+    };
+    const selected = new URLSearchParams(window.location.search).get("scope");
+    if (selected && Array.from(filter.options).some((option) => option.value === selected)) {
+      filter.value = selected;
+    }
+    filter.addEventListener("change", render);
+    render();
+  }
+
+  document.querySelector("[data-benchmark-download]")?.addEventListener("click", () => {
+    const rows = [
+      ["platform", "scope", "p50_ms", "p95_ms", "sample", "measured_by", "evidence", "source"],
+      ...benchmarkEvidence.map((row) => [
+        row.platform,
+        benchmarkScopeLabels[row.scope],
+        String(row.p50Ms),
+        row.p95Ms === null ? "" : String(row.p95Ms),
+        row.sample,
+        row.measuredBy,
+        row.evidence,
+        row.sourceUrl,
+      ]),
+    ];
+    const csv = rows
+      .map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(","))
+      .join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "voice-ai-latency-benchmarks.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+</script>

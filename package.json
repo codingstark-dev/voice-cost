@@ -10,6 +10,7 @@
     "check": "astro check",
     "test": "bun test src",
     "test:e2e": "playwright test",
+    "sources:check": "bun scripts/check-source-health.ts",
     "lint": "biome check .",
     "format": "biome format --write ."
   },

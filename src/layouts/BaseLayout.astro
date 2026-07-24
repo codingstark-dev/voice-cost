@@ -34,6 +34,8 @@ const sectionBreadcrumbs = [
   { prefix: "/guides/", href: "/guides/", name: "Voice AI guides" },
   { prefix: "/compliance/", href: "/compliance/", name: "Voice AI compliance" },
   { prefix: "/templates/", href: "/templates/", name: "Voice AI templates" },
+  { prefix: "/countries/", href: "/countries/", name: "Voice AI country guides" },
+  { prefix: "/benchmarks/", href: "/benchmarks/", name: "Voice AI benchmarks" },
 ] as const;
 const parentBreadcrumb = sectionBreadcrumbs.find(
   (entry) => canonical.pathname.startsWith(entry.prefix) && canonical.pathname !== entry.href,

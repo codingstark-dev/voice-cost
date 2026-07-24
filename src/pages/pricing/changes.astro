@@ -1,0 +1,139 @@
+---
+import PageHero from "../../components/PageHero.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import {
+  PRICING_WATCH_VERIFIED_AT,
+  pricingWatchCategories,
+  pricingWatchRecords,
+} from "../../data/pricing-watch";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: "Voice AI public pricing watch",
+  description:
+    "A source-linked checked baseline for Voice AI platform, speech, model, realtime, carrier, and country-route rates.",
+  dateModified: PRICING_WATCH_VERIFIED_AT,
+  license: "https://opensource.org/license/mit",
+};
+---
+
+<BaseLayout
+  title="Voice AI Pricing Change Tracker"
+  description="Track source-linked Voice AI platform, STT, LLM, TTS, realtime audio, carrier, and country-route pricing checks in one filterable baseline."
+  structuredData={structuredData}
+>
+  <PageHero
+    eyebrow="pricing watch"
+    title="See the rate, source, and last check."
+    description={`A filterable public baseline for ${pricingWatchRecords.length} pricing assumptions used across Voice OSS. Sources last checked ${PRICING_WATCH_VERIFIED_AT}.`}
+    parent={{ href: "/pricing/", label: "pricing" }}
+  />
+
+  <section class="section">
+    <SectionHead
+      label="current baseline"
+      title="A change tracker that does not invent changes"
+      description="Checked baseline means the rate is in the current dataset. It does not claim the provider changed a price unless a dated repository update records that change."
+    />
+    <div class="benchmark-toolbar">
+      <label class="field">
+        <span class="field-label">Category</span>
+        <select data-pricing-filter>
+          {pricingWatchCategories.map((category) => (
+            <option value={category}>{category === "all" ? "All categories" : category}</option>
+          ))}
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Search provider or market</span>
+        <input data-pricing-search type="search" placeholder="Twilio, realtime, India…" />
+      </label>
+      <button class="button" type="button" data-pricing-download>Download CSV</button>
+      <a class="button" href="/pricing/changes.xml">RSS feed</a>
+    </div>
+
+    <p class="result-count" data-pricing-count>{pricingWatchRecords.length} entries shown</p>
+    <div class="pricing-watch-list">
+      {pricingWatchRecords.map((record) => (
+        <article
+          class="pricing-watch-row"
+          data-pricing-record
+          data-category={record.category}
+          data-search={`${record.provider} ${record.category} ${record.note}`.toLowerCase()}
+        >
+          <div>
+            <span class="evidence-tag">{record.category}</span>
+            <h2>{record.provider}</h2>
+            <p>{record.note}</p>
+          </div>
+          <div class="pricing-watch-rate">
+            <strong>{record.rate}</strong>
+            <span>{record.status} · {record.checkedAt}</span>
+          </div>
+          <a class="source-badge" href={record.sourceUrl}>open source ↗</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="notice">
+      <strong>history versus health</strong>
+      <span>
+        The <a class="text-link" href="/pricing/history/">snapshot history</a> records repository
+        changes. This page shows the current baseline. A weekly automated check only reports dead
+        or moved source pages; it does not treat page text as a trustworthy price update.
+      </span>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { pricingWatchRecords } from "../../data/pricing-watch";
+
+  const filter = document.querySelector("[data-pricing-filter]");
+  const search = document.querySelector("[data-pricing-search]");
+  const count = document.querySelector("[data-pricing-count]");
+  const rows = Array.from(document.querySelectorAll<HTMLElement>("[data-pricing-record]"));
+
+  const render = () => {
+    const category = filter instanceof HTMLSelectElement ? filter.value : "all";
+    const query = search instanceof HTMLInputElement ? search.value.trim().toLowerCase() : "";
+    let visible = 0;
+    for (const row of rows) {
+      const matchesCategory = category === "all" || row.dataset["category"] === category;
+      const matchesSearch = !query || row.dataset["search"]?.includes(query);
+      row.hidden = !matchesCategory || !matchesSearch;
+      if (!row.hidden) visible += 1;
+    }
+    if (count instanceof HTMLElement) count.textContent = `${visible} ${visible === 1 ? "entry" : "entries"} shown`;
+  };
+  filter?.addEventListener("change", render);
+  search?.addEventListener("input", render);
+
+  document.querySelector("[data-pricing-download]")?.addEventListener("click", () => {
+    const table = [
+      ["provider", "category", "rate", "checked_at", "status", "note", "source"],
+      ...pricingWatchRecords.map((record) => [
+        record.provider,
+        record.category,
+        record.rate,
+        record.checkedAt,
+        record.status,
+        record.note,
+        record.sourceUrl,
+      ]),
+    ];
+    const csv = table
+      .map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(","))
+      .join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "voice-ai-pricing-watch.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+</script>

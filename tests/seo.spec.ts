@@ -21,7 +21,7 @@ test("every indexable page exposes unique crawl metadata and structured data", a
   const sitemap = await request.get(new URL(sitemapUrl).pathname);
   expect(sitemap.ok()).toBe(true);
   const sitemapText = await sitemap.text();
-  expect(sitemapText).toContain("<lastmod>2026-07-24T00:00:00.000Z</lastmod>");
+  expect(sitemapText).toContain("<lastmod>2026-07-25T00:00:00.000Z</lastmod>");
   const routes = [...sitemapText.matchAll(/<loc>(.*?)<\/loc>/g)].map(
     (match) => new URL(match[1] ?? "https://voice.oss.codes/").pathname,
   );
@@ -108,6 +108,10 @@ test("visible breadcrumbs and footer expose meaningful internal navigation", asy
     "/guides/",
     "/guides/voice-ai-cost-guide/",
     "/guides/asterisk-voice-ai-configuration/",
+    "/countries/",
+    "/benchmarks/",
+    "/pricing/changes/",
+    "/tools/voice-ai-call-doctor/",
     "/methodology/",
     "/about/",
   ]) {

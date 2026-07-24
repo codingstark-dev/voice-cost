@@ -300,4 +300,11 @@ export const pricingHistory = [
       "Added dated Twilio local-route examples for the US, UK, Australia, India, and Singapore plus US Telnyx and Plivo SIP comparisons.",
     commit: "pending",
   },
+  {
+    date: "2026-07-25",
+    title: "Global route baseline and pricing watch",
+    detail:
+      "Expanded public outbound destination examples to 29 countries and added a filterable pricing baseline, CSV export, RSS feed, and weekly source-health check.",
+    commit: "pending",
+  },
 ] as const;

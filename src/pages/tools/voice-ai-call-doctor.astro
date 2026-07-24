@@ -1,0 +1,192 @@
+---
+import PageHero from "../../components/PageHero.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Voice AI Call Doctor",
+  url: "https://voice.oss.codes/tools/voice-ai-call-doctor/",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  description:
+    "Diagnose common SIP, RTP, codec, ARI, Stasis, ICE, capacity, and media WebSocket errors locally in the browser.",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+---
+
+<BaseLayout
+  title="Voice AI Call Doctor for SIP, RTP and Asterisk Logs"
+  description="Paste SIP, RTP, Asterisk, ARI, ICE, or media WebSocket logs and get a private local checklist for common Voice AI call failures."
+  structuredData={structuredData}
+>
+  <PageHero
+    eyebrow="local call diagnosis"
+    title="Turn a failed call log into the next useful checks."
+    description="Paste or open a text log. The rules run in your browser, match only known failure signatures, and never put the log in the URL."
+    parent={{ href: "/tools/", label: "tools" }}
+  />
+
+  <section class="section">
+    <div class="doctor-layout" data-call-doctor>
+      <div class="doctor-input">
+        <div class="doctor-input-head">
+          <div>
+            <span class="section-label">private input</span>
+            <h2>Call, SIP, RTP, ARI, or media log</h2>
+          </div>
+          <span class="local-badge">runs locally</span>
+        </div>
+        <label class="field">
+          <span class="field-label">Paste up to 500 KB of text</span>
+          <textarea
+            data-doctor-log
+            rows="16"
+            spellcheck="false"
+            placeholder="Paste the relevant log window. Remove tokens, passwords, phone numbers, and personal data first."
+          ></textarea>
+        </label>
+        <div class="doctor-actions">
+          <label class="button file-button">
+            Open text file
+            <input data-doctor-file type="file" accept=".txt,.log,text/plain" />
+          </label>
+          <button class="button" type="button" data-doctor-sample="rtp">sample: one-way audio</button>
+          <button class="button" type="button" data-doctor-sample="auth">sample: auth</button>
+          <button class="button" type="button" data-doctor-sample="codec">sample: codec</button>
+          <button class="button button-primary" type="button" data-doctor-run>diagnose log →</button>
+        </div>
+        <p class="privacy-note">
+          Browser-only tool. No upload request is made by this page. Still redact credentials,
+          caller numbers, names, and transcript content before pasting.
+        </p>
+      </div>
+
+      <div class="doctor-output">
+        <header>
+          <span class="section-label">rule-based findings</span>
+          <h2 data-doctor-title>Waiting for a log</h2>
+          <p data-doctor-summary>Use a sample or paste a relevant error window.</p>
+        </header>
+        <div data-doctor-results class="doctor-results" aria-live="polite"></div>
+        <button class="button" type="button" data-doctor-copy hidden>Copy diagnostic checklist</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <SectionHead
+      label="boundaries"
+      title="A signature match is a lead, not proof"
+      description="The tool recognizes common response codes and log phrases. It cannot inspect packets, carrier dashboards, firewall rules, or the actual audio path."
+    />
+    <div class="two-column-sections">
+      <div>
+        <h3>Capture next</h3>
+        <p>SIP ladder, SDP offer and answer, RTP packet direction, call ID, timestamps, carrier route, and the first upstream error.</p>
+      </div>
+      <div>
+        <h3>Measure after the fix</h3>
+        <p>Run one controlled call, then record end-of-speech, transcript, first token, first audio, and first playable audio.</p>
+        <a class="text-link" href="/tools/voice-ai-latency-benchmark/">Open the latency benchmark lab →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { diagnoseCallLog, type CallDoctorFinding } from "../../lib/call-doctor";
+
+  const root = document.querySelector("[data-call-doctor]");
+  const samples = {
+    rtp: `[2026-07-25 10:31:04] WARNING rtp_engine.c: RTP timeout, no audio received from 198.51.100.20
+[2026-07-25 10:31:04] NOTICE channel.c: Hanging up PJSIP/carrier-0000001a`,
+    auth: `[2026-07-25 10:32:12] WARNING res_pjsip_outbound_registration.c: SIP REGISTER rejected with 403 Forbidden
+[2026-07-25 10:32:12] NOTICE res_pjsip.c: registration failed`,
+    codec: `[2026-07-25 10:33:45] WARNING chan_pjsip.c: Received response 488 codec negotiation failed
+[2026-07-25 10:33:45] NOTICE app_dial.c: Everyone is busy/congested`,
+  };
+  let currentFindings: readonly CallDoctorFinding[] = [];
+
+  if (root instanceof HTMLElement) {
+    const textarea = root.querySelector("[data-doctor-log]");
+    const results = root.querySelector("[data-doctor-results]");
+    const title = root.querySelector("[data-doctor-title]");
+    const summary = root.querySelector("[data-doctor-summary]");
+    const copy = root.querySelector("[data-doctor-copy]");
+
+    const render = () => {
+      if (!(textarea instanceof HTMLTextAreaElement) || !(results instanceof HTMLElement)) return;
+      currentFindings = diagnoseCallLog(textarea.value);
+      results.replaceChildren();
+
+      if (currentFindings.length === 0) {
+        if (title instanceof HTMLElement) title.textContent = textarea.value.trim() ? "No known signature found" : "Waiting for a log";
+        if (summary instanceof HTMLElement) {
+          summary.textContent = textarea.value.trim()
+            ? "Keep the original evidence. Inspect the SIP ladder, SDP, packets, and first upstream error."
+            : "Use a sample or paste a relevant error window.";
+        }
+        if (copy instanceof HTMLButtonElement) copy.hidden = true;
+        return;
+      }
+
+      if (title instanceof HTMLElement) title.textContent = `${currentFindings.length} ${currentFindings.length === 1 ? "finding" : "findings"}`;
+      if (summary instanceof HTMLElement) summary.textContent = "Work from critical findings outward and change one variable per test call.";
+      if (copy instanceof HTMLButtonElement) copy.hidden = false;
+
+      for (const finding of currentFindings) {
+        const article = document.createElement("article");
+        article.className = "doctor-finding";
+        const header = document.createElement("div");
+        const badge = document.createElement("span");
+        badge.className = `severity-badge severity-${finding.severity}`;
+        badge.textContent = finding.severity;
+        const heading = document.createElement("h3");
+        heading.textContent = finding.title;
+        header.append(badge, heading);
+        const evidence = document.createElement("code");
+        evidence.textContent = finding.evidence;
+        const list = document.createElement("ol");
+        for (const check of finding.checks) {
+          const item = document.createElement("li");
+          item.textContent = check;
+          list.append(item);
+        }
+        article.append(header, evidence, list);
+        results.append(article);
+      }
+    };
+
+    root.querySelector("[data-doctor-run]")?.addEventListener("click", render);
+    root.querySelectorAll<HTMLButtonElement>("[data-doctor-sample]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!(textarea instanceof HTMLTextAreaElement)) return;
+        const id = button.dataset["doctorSample"] as keyof typeof samples;
+        textarea.value = samples[id];
+        render();
+      });
+    });
+    const file = root.querySelector("[data-doctor-file]");
+    file?.addEventListener("change", async () => {
+      if (!(file instanceof HTMLInputElement) || !(textarea instanceof HTMLTextAreaElement)) return;
+      const selected = file.files?.[0];
+      if (!selected) return;
+      textarea.value = (await selected.text()).slice(0, 500_000);
+      render();
+    });
+    copy?.addEventListener("click", async () => {
+      const checklist = currentFindings
+        .map((finding) => `${finding.severity.toUpperCase()}: ${finding.title}\nEvidence: ${finding.evidence}\n${finding.checks.map((check, index) => `${index + 1}. ${check}`).join("\n")}`)
+        .join("\n\n");
+      await navigator.clipboard.writeText(checklist);
+      if (copy instanceof HTMLButtonElement) {
+        copy.textContent = "Copied";
+        window.setTimeout(() => {
+          copy.textContent = "Copy diagnostic checklist";
+        }, 1_500);
+      }
+    });
+  }
+</script>
