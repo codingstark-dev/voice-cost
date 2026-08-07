@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const VERIFIED_AT = "2026-07-23";
+export const VERIFIED_AT = "2026-08-07";
 
 export const platforms = [
   {
@@ -50,6 +50,18 @@ export const platforms = [
     summary: "$0.08/min Speech Engine rate, with telephony billed separately.",
     bestFor: "Voice-first experiences that prioritize expressive ElevenLabs voices.",
     sourceUrl: "https://elevenlabs.io/pricing/api?price.platform=api",
+  },
+  {
+    id: "workforce-wave",
+    name: "Workforce Wave",
+    slug: "workforce-wave",
+    perMinute: 0.12,
+    monthlyBase: 99,
+    includedMinutes: 100,
+    bundledModels: true,
+    summary: "Starter plan is $99/mo with 100 included minutes, then $0.12/min overage.",
+    bestFor: "Small businesses starting with a bundled AI voice receptionist.",
+    sourceUrl: "https://www.workforcewave.com/pricing",
   },
   {
     id: "pipecat",
@@ -279,6 +291,7 @@ export const ScenarioSchema = z.object({
     "retell",
     "bland-start",
     "elevenlabs",
+    "workforce-wave",
     "pipecat",
     "livekit",
     "self-hosted",
