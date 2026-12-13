@@ -54,14 +54,15 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="platform comparison"
-    title={`${left.name} vs ${right.name}.`}
+    eyebrow="Side-by-side comparison"
+    title={`${left.name} vs ${right.name}: which costs less?`}
+    crumb={`${left.name} vs ${right.name}`}
     description={comparison.description}
-    parent={{ href: "/compare/", label: "compare" }}
+    parent={{ href: "/compare/", label: "Compare" }}
   >
     <div class="cluster hero-actions">
-      <a class="button button-primary" href={`/calculator/?a=${left.id}&b=${right.id}`}>model your usage →</a>
-      <a class="button" href="/methodology/">inspect assumptions</a>
+      <a class="button button-primary" href={`/calculator/?a=${left.id}&b=${right.id}`}>Try with your numbers →</a>
+      <a class="button" href="/methodology/">See our assumptions</a>
     </div>
   </PageHero>
 

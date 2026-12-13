@@ -49,14 +49,15 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow={`${market.region} deployment guide`}
-    title={`Voice AI calling in ${market.name}.`}
-    description={`A practical starting point for ${market.callingCode} calls, ${market.languages.toLowerCase()}, carrier budgeting, caller identity, and a production pilot.`}
-    parent={{ href: "/countries/", label: "countries" }}
+    eyebrow={`${market.region} · country guide`}
+    title={`Voice AI calling in ${market.name}: costs and setup`}
+    crumb={market.name}
+    description={`What AI phone calls to and from ${market.name} (${market.callingCode}) cost, which languages to test (${market.languages}), and what to check about caller ID and a first pilot.`}
+    parent={{ href: "/countries/", label: "Countries" }}
   >
     <div class="cluster hero-actions">
-      <a class="button button-primary" href={comparisonUrl}>open prefilled SIP estimate →</a>
-      <a class="button" href={market.regulatorUrl}>open regulator ↗</a>
+      <a class="button button-primary" href={comparisonUrl}>Compare phone line prices →</a>
+      <a class="button" href={market.regulatorUrl}>Open the regulator ↗</a>
     </div>
   </PageHero>
 
@@ -106,12 +107,13 @@ const structuredData = {
     </ol>
   </section>
 
-  <section class="section two-column-sections">
+  <section class="section">
+    <div class="two-column-sections">
     <div>
       <span class="section-label">phone number and route</span>
       <h2>What still needs a carrier answer</h2>
       <p>{market.phoneNumberNote}</p>
-      <a class="button" href={comparisonUrl}>edit the carrier assumptions →</a>
+      <a class="button" href={comparisonUrl}>Change the phone line prices →</a>
     </div>
     <div>
       <span class="section-label">after the first call</span>
@@ -121,9 +123,10 @@ const structuredData = {
         then measure end-of-speech to first playable audio.
       </p>
       <div class="cluster">
-        <a class="button" href="/tools/voice-ai-call-doctor/">open Call Doctor</a>
-        <a class="button" href="/benchmarks/">compare latency evidence</a>
+        <a class="button" href="/tools/voice-ai-call-doctor/">Open Call Doctor</a>
+        <a class="button" href="/benchmarks/">Compare speed results</a>
       </div>
+    </div>
     </div>
   </section>
 

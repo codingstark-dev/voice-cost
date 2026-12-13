@@ -25,10 +25,11 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="pricing watch"
-    title="See the rate, source, and last check."
-    description={`A filterable public baseline for ${pricingWatchRecords.length} pricing assumptions used across Voice OSS. Sources last checked ${PRICING_WATCH_VERIFIED_AT}.`}
-    parent={{ href: "/pricing/", label: "pricing" }}
+    eyebrow="Price tracker"
+    title="Voice AI price change tracker"
+    crumb="Price changes"
+    description={`Every one of the ${pricingWatchRecords.length} prices used on Voice OSS, with its source and when it was last checked (${PRICING_WATCH_VERIFIED_AT}). Filter by provider or type.`}
+    parent={{ href: "/pricing/", label: "Provider prices" }}
   />
 
   <section class="section">

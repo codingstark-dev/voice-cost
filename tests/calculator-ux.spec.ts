@@ -86,7 +86,7 @@ test("Asterisk guide exposes the call path, safe config, and downloadable exampl
   await page.goto("/guides/asterisk-voice-ai-configuration/");
 
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Asterisk configuration for Voice AI",
+    "set up Asterisk for Voice AI",
   );
   await expect(page.getByText("SIP carrier", { exact: true })).toBeVisible();
   await expect(page.getByText("ARI control app", { exact: true })).toBeVisible();
@@ -181,15 +181,13 @@ test("stack recommender changes from managed launch to self-hosted telephony con
   await expect(page).toHaveURL(/requireOpenSource=1/);
 });
 
-test("desktop tools directory fills its final row without an empty grid cell", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
+test("tools directory groups every tool under one job", async ({ page }) => {
   await page.goto("/tools/");
 
-  const cards = page.locator(".tool-grid > .tool-card");
-  await expect(cards).toHaveCount(19);
-  const grid = await page.locator(".tool-grid").boundingBox();
-  const last = await cards.last().boundingBox();
-  expect(last?.width ?? 0).toBeGreaterThan((grid?.width ?? 0) * 0.9);
+  for (const id of ["costs", "plan", "fix"]) {
+    await expect(page.locator(`#${id} h2`)).toBeVisible();
+  }
+  await expect(page.locator(".tool-group .tool-rows a")).toHaveCount(19);
 });
 
 test("SIP comparison ranks only complete, editable quotes", async ({ page }) => {

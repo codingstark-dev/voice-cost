@@ -30,14 +30,15 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="OSS framework profile"
-    title={`${framework.name}.`}
+    eyebrow="Open-source framework"
+    title={`${framework.name}: open-source voice AI framework`}
+    crumb={framework.name}
     description={framework.summary}
-    parent={{ href: "/open-source/", label: "open source" }}
+    parent={{ href: "/open-source/", label: "Open-source options" }}
   >
     <div class="cluster hero-actions">
-      <a class="button button-primary" href={framework.repoUrl}>view source →</a>
-      <a class="button" href={framework.docsUrl}>read docs ↗</a>
+      <a class="button button-primary" href={framework.repoUrl}>View the code →</a>
+      <a class="button" href={framework.docsUrl}>Read the docs ↗</a>
     </div>
   </PageHero>
 

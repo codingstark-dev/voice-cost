@@ -22,10 +22,11 @@ const structuredData = {
 
 <BaseLayout title={guide.title} description={guide.summary} structuredData={structuredData}>
   <PageHero
-    eyebrow="country checklist"
-    title={`${guide.name} Voice AI calls.`}
+    eyebrow="Country checklist"
+    title={`Voice AI calling rules in ${guide.name}`}
+    crumb={guide.name}
     description={guide.summary}
-    parent={{ href: "/compliance/", label: "compliance" }}
+    parent={{ href: "/compliance/", label: "Calling rules" }}
   />
 
   <section class="section">

@@ -45,14 +45,15 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="provider pricing"
-    title={`${platform.name} pricing, explained.`}
+    eyebrow="Provider pricing"
+    title={`${platform.name} pricing, explained`}
+    crumb={platform.name}
     description={platform.summary}
-    parent={{ href: "/pricing/", label: "pricing" }}
+    parent={{ href: "/pricing/", label: "Provider prices" }}
   >
     <div class="cluster hero-actions">
-      <a class="button button-primary" href={`/calculator/?a=${platform.id}`}>calculate your usage →</a>
-      <a class="button" href={platform.sourceUrl}>official pricing ↗</a>
+      <a class="button button-primary" href={`/calculator/?a=${platform.id}`}>Calculate my cost →</a>
+      <a class="button" href={platform.sourceUrl}>Official pricing page ↗</a>
     </div>
   </PageHero>
 

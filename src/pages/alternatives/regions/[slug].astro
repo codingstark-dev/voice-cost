@@ -20,10 +20,11 @@ const regionalPlatforms = alternatives.filter((alternative) => alternative.regio
   description={`${region.description} Compare public pricing models, delivery style, best fit, and official sources.`}
 >
   <PageHero
-    eyebrow="regional Voice AI directory"
-    title={`Voice AI in ${region.name}.`}
+    eyebrow="Regional directory"
+    title={`Voice AI platforms in ${region.name}`}
+    crumb={region.name}
     description={region.description}
-    parent={{ href: "/alternatives/", label: "alternatives" }}
+    parent={{ href: "/alternatives/", label: "Alternatives" }}
   />
 
   <section class="section">
