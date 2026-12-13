@@ -8,6 +8,7 @@ import {
 import {
   calculateRealtimeVoice,
   calculateStack,
+  describeCheapest,
   estimateConcurrency,
   estimateHumanSavings,
   estimateOutcomeEconomics,
@@ -156,5 +157,32 @@ describe("estimateTurnLatency", () => {
     expect(result.totalMs).toBe(790);
     expect(result.band).toBe("conversational");
     expect(result.largestComponent).toBe("language model");
+  });
+});
+
+describe("describeCheapest", () => {
+  const setup = (label: string, monthly: number) => ({
+    label,
+    platform: label.toLowerCase(),
+    monthly,
+    perMinute: monthly / 10_000,
+  });
+
+  test("names the cheapest setup and the gap to the most expensive", () => {
+    expect(
+      describeCheapest([
+        setup("Setup B", 1008.33),
+        setup("Setup A", 958.33),
+        setup("Setup C", 1540),
+      ]),
+    ).toBe(
+      "Setup A (setup a) is cheapest at about $958 a month, 9.6¢ per minute. That's $582 a month less than Setup C (setup c).",
+    );
+  });
+
+  test("calls near-identical totals a tie", () => {
+    expect(describeCheapest([setup("Setup A", 500), setup("Setup B", 500.4)])).toContain(
+      "cost about the same",
+    );
   });
 });

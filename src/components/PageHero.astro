@@ -4,9 +4,11 @@ type Props = {
   readonly title: string;
   readonly description: string;
   readonly parent?: { readonly href: string; readonly label: string };
+  /** Short name for the breadcrumb; defaults to the title. */
+  readonly crumb?: string;
 };
 
-const { eyebrow, title, description, parent } = Astro.props;
+const { eyebrow, title, description, parent, crumb = title } = Astro.props;
 const parentIsCurrentPage = parent?.href === Astro.url.pathname;
 ---
 
@@ -14,7 +16,7 @@ const parentIsCurrentPage = parent?.href === Astro.url.pathname;
   {
     parent && (
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">home</a>
+        <a href="/">Home</a>
         <span aria-hidden="true"> / </span>
         {!parentIsCurrentPage && (
           <>
@@ -22,7 +24,7 @@ const parentIsCurrentPage = parent?.href === Astro.url.pathname;
             <span aria-hidden="true"> / </span>
           </>
         )}
-        <span aria-current="page">{title}</span>
+        <span aria-current="page">{crumb}</span>
       </nav>
     )
   }

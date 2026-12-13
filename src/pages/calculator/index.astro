@@ -8,24 +8,39 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const faqs = [
   {
-    question: "Why can a $0.05/min platform cost more than a $0.14/min platform?",
+    question: "Why can a $0.05/min platform cost more than a $0.14/min one?",
     answer:
-      "The $0.05 Vapi rate is a platform fee. STT, LLM, TTS, telephony, and optional recording are added. Bland's published rate bundles STT, LLM, and TTS, so the advertised numbers are not like-for-like until all components are included.",
+      "The $0.05 Vapi rate is only the platform fee. Listening, thinking, speaking and the phone line are added on top. Bland's $0.14 rate already includes the AI parts, so the headline prices aren't comparable until every part is added in.",
   },
   {
     question: "Are enterprise discounts included?",
     answer:
-      "No. This calculator uses public self-serve list pricing. Committed-use, annual-contract, and negotiated enterprise rates can materially reduce the final bill.",
+      "No. This uses public self-serve prices. Annual contracts and negotiated deals can lower the final bill a lot.",
   },
   {
-    question: "Does the estimate include engineering and operations?",
+    question: "Does it include engineering and running costs?",
     answer:
-      "Only the self-hosted baseline includes a small infrastructure floor. Engineering, on-call coverage, observability vendors, compliance work, and support are not included. Add them when comparing total cost of ownership.",
+      "Only the self-hosted option includes a basic server cost. Engineering time, on-call support, monitoring tools, compliance work and customer support are not included, so add them when comparing the total cost.",
   },
   {
-    question: "How often is the pricing checked?",
-    answer: `The current snapshot was checked on ${VERIFIED_AT}. Every rate links to a primary provider pricing page so changes can be audited quickly.`,
+    question: "How often are prices checked?",
+    answer: `The current prices were checked on ${VERIFIED_AT}. Every rate links to the provider's own pricing page so you can check it yourself.`,
   },
+] as const;
+
+const callParts = [
+  { name: "Platform", plain: "Runs the conversation and connects the other parts." },
+  { name: "Listening", plain: "Turns the caller's voice into text.", tech: "Speech-to-text" },
+  { name: "Thinking", plain: "Decides what to say next.", tech: "The AI model (LLM)" },
+  { name: "Speaking", plain: "Reads the answer aloud.", tech: "Text-to-speech" },
+  { name: "Phone line", plain: "Connects to real phone numbers. Recording is optional.", tech: "Carrier" },
+] as const;
+
+const related = [
+  { href: "/tools/realtime-voice-cost-calculator/", label: "Using a voice-to-voice AI model instead? Realtime cost calculator" },
+  { href: "/tools/voice-ai-roi-calculator/", label: "How much will I save vs. human agents?" },
+  { href: "/tools/concurrency-calculator/", label: "How many calls can I take at once?" },
+  { href: "/compare/vapi-vs-retell/", label: "Vapi vs Retell AI, compared in detail" },
 ] as const;
 
 const structuredData = {
@@ -41,65 +56,78 @@ const structuredData = {
 ---
 
 <BaseLayout
-  title="Voice AI Cost Calculator"
-  description="Calculate and compare monthly Voice AI costs across Vapi, Retell, Bland, ElevenLabs, Pipecat, LiveKit, and self-hosted stacks."
+  title="Voice AI Cost Calculator: Compare Vapi, Retell, Bland and More"
+  description="Free Voice AI cost calculator. See the monthly bill for an AI phone agent, line by line, and compare Vapi, Retell, Bland, ElevenLabs, Pipecat, LiveKit and self-hosted setups."
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="interactive calculator"
-    title="The complete Voice AI cost, per minute."
-    description="Configure three stacks side by side. Change usage, platform, speech models, carrier, and recording; the full monthly estimate updates instantly and stays shareable in the URL."
-    parent={{ href: "/calculator/", label: "calculator" }}
+    eyebrow="Free · no sign-up"
+    title="Voice AI cost calculator"
+    crumb="Cost calculator"
+    description="See the monthly bill for an AI phone agent, line by line. Compare up to three setups side by side, and follow every price back to its source."
+    parent={{ href: "/calculator/", label: "Cost calculator" }}
   />
 
   <section class="section">
     <nav class="calculator-mode-links" aria-label="Voice AI calculator modes">
-      <span aria-current="page">STT → LLM → TTS pipeline</span>
-      <a href="/tools/realtime-voice-cost-calculator/">realtime speech-to-speech →</a>
+      <span aria-current="page">Listen → think → speak setup</span>
+      <a href="/tools/realtime-voice-cost-calculator/">Voice-to-voice AI model →</a>
     </nav>
     <PricingCalculator />
   </section>
 
   <section class="section">
     <SectionHead
-      label="what is included"
-      title="Six layers, one honest total"
-      description="The calculator keeps each component visible so an inexpensive platform fee cannot hide an expensive voice, model, carrier, or recording choice."
+      label="How the price is built"
+      title="What you're paying for on every call"
+      description="An AI phone call is five services working together. Some platforms charge for each one, others bundle them. The calculator keeps every line visible so a cheap platform fee can't hide an expensive part."
     />
-    <div class="data-strip">
-      <div class="data-cell"><span class="data-label">01</span><strong class="data-value">platform</strong></div>
-      <div class="data-cell"><span class="data-label">02</span><strong class="data-value">speech</strong></div>
-      <div class="data-cell"><span class="data-label">03</span><strong class="data-value">LLM</strong></div>
-      <div class="data-cell"><span class="data-label">04–06</span><strong class="data-value">voice + calls</strong></div>
-    </div>
+    <ol class="call-parts">
+      {
+        callParts.map((part, index) => (
+          <li>
+            <span class="card-index">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{part.name}</h3>
+            <p>{part.plain} {"tech" in part && <span class="muted">{part.tech}.</span>}</p>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 
   <section class="section">
     <SectionHead
-      label="primary sources"
-      title="Follow every material rate"
-      description="Provider pricing pages are the authority. This tool normalizes the public figures into one scenario and shows the date of the snapshot."
-    />
-    <ul class="source-list">
-      {
-        platforms.map((platform) => (
-          <li><a class="source-badge" href={platform.sourceUrl}>{platform.name} ↗</a></li>
-        ))
-      }
-      {
-        carriers.slice(0, 3).map((carrier) => (
-          <li><a class="source-badge" href={carrier.sourceUrl}>{carrier.name} ↗</a></li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="section">
-    <SectionHead
-      label="calculator FAQ"
-      title="Read this before treating the estimate as a quote"
-      description="Pricing is a moving target and usage shape matters. These boundaries keep the result useful without overstating precision."
+      label="Before you trust the number"
+      title="What the estimate does and doesn't cover"
+      description="Prices change and every business uses calls differently. These answers keep the estimate useful without overstating it."
     />
     <FaqList items={faqs} />
+  </section>
+
+  <section class="section calc-next">
+    <div>
+      <h2>Where these prices come from</h2>
+      <p>Each link opens the provider's own pricing page.</p>
+      <ul class="source-list">
+        {
+          platforms.map((platform) => (
+            <li><a class="source-badge" href={platform.sourceUrl}>{platform.name} ↗</a></li>
+          ))
+        }
+        {
+          carriers.slice(0, 3).map((carrier) => (
+            <li><a class="source-badge" href={carrier.sourceUrl}>{carrier.name} ↗</a></li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2>Next questions people ask</h2>
+      <ul class="link-list">
+        {related.map((link) => (
+          <li><a href={link.href}><span>{link.label}</span><span aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+    </div>
   </section>
 </BaseLayout>

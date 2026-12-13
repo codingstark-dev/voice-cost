@@ -92,7 +92,7 @@ test("visible breadcrumbs and footer expose meaningful internal navigation", asy
   await page.goto("/alternatives/ringg-ai/");
 
   const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
-  await expect(breadcrumb).toContainText("home");
+  await expect(breadcrumb).toContainText("Home");
   await expect(breadcrumb).toContainText("alternatives");
   await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText("Ringg AI.");
   await expect(breadcrumb).not.toContainText("current");

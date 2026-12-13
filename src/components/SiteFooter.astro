@@ -1,54 +1,86 @@
 ---
 import { VERIFIED_AT } from "../data/pricing";
+
+const groups = [
+  {
+    title: "Estimate costs",
+    links: [
+      { href: "/calculator/", label: "Cost calculator" },
+      { href: "/tools/realtime-voice-cost-calculator/", label: "Realtime voice cost" },
+      { href: "/tools/telephony-cost-calculator/", label: "Phone line cost" },
+      { href: "/tools/voice-ai-roi-calculator/", label: "AI vs. human savings" },
+      { href: "/countries/", label: "Cost by country" },
+      { href: "/guides/voice-ai-cost-guide/", label: "Voice AI cost guide" },
+    ],
+  },
+  {
+    title: "Compare providers",
+    links: [
+      { href: "/pricing/", label: "Provider prices" },
+      { href: "/compare/", label: "Head-to-head comparisons" },
+      { href: "/alternatives/", label: "Alternatives by region" },
+      { href: "/open-source/", label: "Open-source options" },
+      { href: "/pricing/changes/", label: "Price change tracker" },
+      { href: "/benchmarks/", label: "Speed benchmarks" },
+    ],
+  },
+  {
+    title: "Plan your launch",
+    links: [
+      { href: "/tools/voice-ai-stack-recommender/", label: "Which setup fits me?" },
+      { href: "/tools/concurrency-calculator/", label: "How many lines you need" },
+      { href: "/compliance/", label: "Calling rules by country" },
+      { href: "/templates/", label: "Industry call templates" },
+      { href: "/tools/voice-ai-production-readiness/", label: "Launch checklist" },
+      { href: "/tools/", label: "All free tools" },
+    ],
+  },
+  {
+    title: "Fix call problems",
+    links: [
+      { href: "/tools/voice-ai-call-doctor/", label: "Call Doctor" },
+      { href: "/tools/asterisk-config-generator/", label: "Asterisk setup files" },
+      { href: "/guides/asterisk-voice-ai-configuration/", label: "Asterisk guide" },
+      { href: "/tools/voice-quality-tester/", label: "Audio quality check" },
+      { href: "/guides/", label: "All guides" },
+    ],
+  },
+] as const;
 ---
 
 <footer class="site-footer">
   <section class="hire-cta" aria-labelledby="hire-cta-title">
     <div class="hire-cta-copy">
-      <span class="section-label">Ready to make a real call?</span>
-      <h2 id="hire-cta-title">Hire me to deploy your first voice call.</h2>
-      <p>Work with Himanshu Maurya to turn your voice AI stack into a working deployment.</p>
+      <h2 id="hire-cta-title">Need it working, not just priced?</h2>
+      <p>Himanshu Maurya can set up your first live AI phone call.</p>
     </div>
     <div class="hire-cta-actions">
       <a class="button button-primary" href="mailto:himanshu.indie@gmail.com">Email Himanshu</a>
-      <a
-        class="button"
-        href="/contact/whatsapp/"
-        target="_blank"
-        rel="noreferrer"
-      >Chat on WhatsApp</a>
+      <a class="button" href="/contact/whatsapp/" target="_blank" rel="noreferrer">Chat on WhatsApp</a>
     </div>
   </section>
+  <nav class="footer-columns" aria-label="Footer navigation">
+    {
+      groups.map((group) => (
+        <div>
+          <p class="footer-heading">{group.title}</p>
+          <ul>
+            {group.links.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </nav>
   <div class="footer-meta">
-    <div>
-      <a href="https://oss.codes">oss.codes</a> · open pricing data · verified {VERIFIED_AT}
-    </div>
-    <nav aria-label="Footer navigation">
-      <a href="/calculator/">calculator</a>
-      <a href="/pricing/">pricing</a>
-      <a href="/compare/">compare</a>
-      <a href="/tools/">tools</a>
-      <a href="/tools/voice-ai-stack-recommender/">stack recommender</a>
-      <a href="/tools/country-telephony-cost-calculator/">country cost</a>
-      <a href="/tools/asterisk-config-generator/">Asterisk generator</a>
-      <a href="/tools/sip-trunk-comparison/">SIP comparison</a>
-      <a href="/tools/voice-quality-tester/">audio check</a>
-      <a href="/tools/voice-ai-call-doctor/">Call Doctor</a>
-      <a href="/benchmarks/">benchmarks</a>
-      <a href="/countries/">country guides</a>
-      <a href="/guides/">guides</a>
-      <a href="/guides/voice-ai-cost-guide/">cost guide</a>
-      <a href="/guides/asterisk-voice-ai-configuration/">Asterisk guide</a>
-      <a href="/methodology/">methodology</a>
-      <a href="/open-source/">oss frameworks</a>
-      <a href="/alternatives/">alternatives</a>
-      <a href="/compliance/">compliance</a>
-      <a href="/templates/">templates</a>
-      <a href="/pricing/history/">pricing history</a>
-      <a href="/pricing/changes/">pricing watch</a>
+    <span><a href="https://oss.codes">oss.codes</a> · open pricing data · prices checked {VERIFIED_AT}</span>
+    <span class="footer-small-links">
+      <a href="/methodology/">How we check prices</a>
+      <a href="/pricing/history/">Price history</a>
+      <a href="/about/">About</a>
+      <a href="https://github.com/oss-codes">GitHub</a>
       <a href="/llms.txt">llms.txt</a>
-      <a href="https://github.com/oss-codes">github</a>
-      <a href="/about/">about</a>
-    </nav>
+    </span>
   </div>
 </footer>

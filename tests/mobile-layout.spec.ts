@@ -137,11 +137,11 @@ test("dense cards and long cost metadata remain readable", async ({ page }) => {
   }
 
   await page.goto("/");
-  const readoutFontSize = await page
-    .locator(".live-readout span")
+  const billNoteFontSize = await page
+    .locator(".bill-note")
     .first()
     .evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize));
-  expect(readoutFontSize, ".live-readout span").toBeGreaterThanOrEqual(11);
+  expect(billNoteFontSize, ".bill-note").toBeGreaterThanOrEqual(12);
 
   await page.goto("/alternatives/");
   const cardCopy = page.locator(".directory-card p").first();

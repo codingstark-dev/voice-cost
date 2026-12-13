@@ -9,15 +9,26 @@ type Props = {
 };
 
 const { items } = Astro.props;
+// Answers stay visible (not collapsed) so readers and crawlers see the same text the schema claims.
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
 ---
 
 <div class="faq-list">
   {
     items.map((item) => (
-      <details>
-        <summary>{item.question}</summary>
-        <div class="faq-answer">{item.answer}</div>
-      </details>
+      <div class="faq-item">
+        <h3>{item.question}</h3>
+        <p class="faq-answer">{item.answer}</p>
+      </div>
     ))
   }
 </div>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

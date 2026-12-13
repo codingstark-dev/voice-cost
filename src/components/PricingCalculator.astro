@@ -11,22 +11,22 @@ import {
 } from "../data/pricing";
 
 const stacks = [
-  { key: "a", platformId: "vapi", label: "Stack A" },
-  { key: "b", platformId: "retell", label: "Stack B" },
-  { key: "c", platformId: "bland-start", label: "Stack C" },
+  { key: "a", platformId: "vapi", label: "Setup A" },
+  { key: "b", platformId: "retell", label: "Setup B" },
+  { key: "c", platformId: "bland-start", label: "Setup C" },
 ] as const;
 ---
 
 <form class="calc-shell" data-calculator autocomplete="off">
   <aside class="usage-panel">
-    <h2>Usage profile</h2>
-    <div class="scenario-presets" aria-label="Usage presets">
-      <button type="button" data-preset="1000">Prototype 1k</button>
-      <button type="button" data-preset="10000">Pilot 10k</button>
-      <button type="button" data-preset="100000">Scale 100k</button>
+    <h2><span class="step-dot">1</span>Your calls</h2>
+    <div class="scenario-presets" aria-label="Pick a size to start">
+      <button type="button" data-preset="1000">Just trying it out <span>1,000 min / month</span></button>
+      <button type="button" data-preset="10000">Small business <span>10,000 min / month</span></button>
+      <button type="button" data-preset="100000">Busy call centre <span>100,000 min / month</span></button>
     </div>
     <label class="field">
-      <span class="field-label">Monthly call minutes</span>
+      <span class="field-label">Minutes of calls per month</span>
       <input
         name="monthlyMinutes"
         type="number"
@@ -36,10 +36,10 @@ const stacks = [
         value={defaultScenario.monthlyMinutes}
         inputmode="numeric"
       />
-      <span class="field-note">Connected minutes across all calls.</span>
+      <span class="field-note">Only time someone is actually on the line.</span>
     </label>
     <label class="field">
-      <span class="field-label">Average call length</span>
+      <span class="field-label">Average call length (minutes)</span>
       <input
         name="averageCallMinutes"
         type="number"
@@ -49,23 +49,26 @@ const stacks = [
         value={defaultScenario.averageCallMinutes}
         inputmode="decimal"
       />
-      <span class="field-note">Used to estimate cost per completed call.</span>
+      <span class="field-note">Used to show the cost of one call.</span>
     </label>
     <div class="notice">
-      <strong>snapshot</strong>
-      <span>USD pre-tax. Public list prices, verified {VERIFIED_AT}. Enterprise discounts excluded.</span>
+      <span>US dollars before tax. Public list prices checked {VERIFIED_AT}. Enterprise discounts not included.</span>
     </div>
     <p class="form-error" data-form-error role="alert" aria-live="assertive" hidden></p>
     <div class="calc-actions">
       <button class="button button-primary" type="button" data-copy>Copy estimate link</button>
-      <button class="button" type="button" data-export>Export CSV</button>
-      <button class="button" type="reset" data-reset>Reset scenario</button>
-      <a class="button" href="/methodology/">inspect formulas</a>
+      <button class="button" type="button" data-export>Download CSV</button>
+      <button class="button" type="reset" data-reset>Start over</button>
+      <a class="button" href="/methodology/">See the formulas</a>
     </div>
     <span class="sr-only" data-action-status role="status" aria-live="polite"></span>
   </aside>
 
   <div class="calc-content">
+    <div class="calc-answer" aria-live="polite">
+      <span class="calc-answer-label">Your estimate</span>
+      <p data-output="summary">Calculating…</p>
+    </div>
     <div class="stack-grid">
       {
         stacks.map((stack) => (
@@ -86,7 +89,20 @@ const stacks = [
             </label>
 
             <label class="field">
-              <span class="field-label">Speech to text</span>
+              <span class="field-label">Phone line <small>carrier</small></span>
+              <select name={`${stack.key}-carrierId`}>
+                {carriers.map((carrier) => (
+                  <option value={carrier.id} selected={carrier.id === defaultScenario.carrierId}>
+                    {carrier.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <details class="stack-parts">
+              <summary>Change AI parts &amp; recording</summary>
+            <label class="field">
+              <span class="field-label">Listening <small>speech to text</small></span>
               <select name={`${stack.key}-sttId`} data-model-field>
                 {sttModels.map((model) => (
                   <option value={model.id} selected={model.id === defaultScenario.sttId}>
@@ -97,7 +113,7 @@ const stacks = [
             </label>
 
             <label class="field">
-              <span class="field-label">Language model</span>
+              <span class="field-label">Thinking <small>AI model</small></span>
               <select name={`${stack.key}-llmId`} data-model-field>
                 {llmModels.map((model) => (
                   <option value={model.id} selected={model.id === defaultScenario.llmId}>
@@ -108,7 +124,7 @@ const stacks = [
             </label>
 
             <label class="field">
-              <span class="field-label">Text to speech</span>
+              <span class="field-label">Speaking <small>text to speech</small></span>
               <select name={`${stack.key}-ttsId`} data-model-field>
                 {ttsModels.map((model) => (
                   <option value={model.id} selected={model.id === defaultScenario.ttsId}>
@@ -119,18 +135,7 @@ const stacks = [
             </label>
 
             <label class="field">
-              <span class="field-label">Carrier / transport</span>
-              <select name={`${stack.key}-carrierId`}>
-                {carriers.map((carrier) => (
-                  <option value={carrier.id} selected={carrier.id === defaultScenario.carrierId}>
-                    {carrier.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label class="field">
-              <span class="field-label">Recording</span>
+              <span class="field-label">Call recording</span>
               <select name={`${stack.key}-recordingId`}>
                 {recordingOptions.map((recording) => (
                   <option
@@ -143,9 +148,11 @@ const stacks = [
               </select>
             </label>
 
+            </details>
+
             <div class="stack-result">
               <div class="stack-total">
-                <span class="data-label">Monthly</span>
+                <span class="data-label">Per month</span>
                 <strong data-output={`${stack.key}-monthly`}>$0</strong>
               </div>
               <div class="cost-meta">
@@ -154,12 +161,12 @@ const stacks = [
                 <span data-output={`${stack.key}-call`}>$0/call</span>
               </div>
               <ul class="breakdown">
-                <li><span>platform</span><span data-output={`${stack.key}-platform`}>$0</span></li>
-                <li><span>STT</span><span data-output={`${stack.key}-stt`}>$0</span></li>
-                <li><span>LLM</span><span data-output={`${stack.key}-llm`}>$0</span></li>
-                <li><span>TTS</span><span data-output={`${stack.key}-tts`}>$0</span></li>
-                <li><span>carrier</span><span data-output={`${stack.key}-carrier`}>$0</span></li>
-                <li><span>recording</span><span data-output={`${stack.key}-recording`}>$0</span></li>
+                <li><span>Platform</span><span data-output={`${stack.key}-platform`}>$0</span></li>
+                <li><span>Listening</span><span data-output={`${stack.key}-stt`}>$0</span></li>
+                <li><span>Thinking</span><span data-output={`${stack.key}-llm`}>$0</span></li>
+                <li><span>Speaking</span><span data-output={`${stack.key}-tts`}>$0</span></li>
+                <li><span>Phone line</span><span data-output={`${stack.key}-carrier`}>$0</span></li>
+                <li><span>Recording</span><span data-output={`${stack.key}-recording`}>$0</span></li>
               </ul>
             </div>
           </fieldset>
@@ -184,7 +191,7 @@ const stacks = [
 <script>
   import { z } from "zod";
 
-  import { calculateStack } from "../lib/calculate";
+  import { calculateStack, describeCheapest } from "../lib/calculate";
   import { platforms, ScenarioSchema } from "../data/pricing";
 
   const form = document.querySelector("[data-calculator]");
@@ -249,10 +256,11 @@ const stacks = [
         }
       }
       for (const key of stackKeys) {
+        setText("summary", "Fix the call numbers to see your estimate.");
         for (const output of ["monthly", "minute", "call", "bar-value"]) {
           setText(`${key}-${output}`, "Unavailable");
         }
-        setText(`${key}-status`, "check usage input");
+        setText(`${key}-status`, "check your call numbers");
         const panel = form.querySelector(`[data-stack="${key}"]`);
         const row = form.querySelector(`[data-bar="${key}"]`);
         const fill = row?.querySelector(".bar-fill");
@@ -344,7 +352,10 @@ const stacks = [
           }
         }
 
-        setText(`${key}-status`, platform.bundledModels ? "models included" : "components itemized");
+        setText(
+          `${key}-status`,
+          platform.bundledModels ? "AI parts included in price" : "AI parts billed separately",
+        );
         setText(`${key}-name`, platform.name);
         setText(`${key}-monthly`, money.format(result.monthly));
         setText(`${key}-minute`, `${preciseMoney.format(result.perMinute)}/min`);
@@ -387,6 +398,18 @@ const stacks = [
           );
         }
       }
+
+      setText(
+        "summary",
+        describeCheapest(
+          estimates.map(({ key, result }) => ({
+            label: `Setup ${key.toUpperCase()}`,
+            platform: platforms.find((item) => item.id === selectValue(`${key}-platformId`))?.name ?? "",
+            monthly: result.monthly,
+            perMinute: result.perMinute,
+          })),
+        ),
+      );
 
       const params = new URLSearchParams();
       for (const name of ["monthlyMinutes", "averageCallMinutes"]) {
