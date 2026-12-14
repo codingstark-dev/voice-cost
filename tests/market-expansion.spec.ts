@@ -20,7 +20,7 @@ test("country directory exposes every supported market and useful country eviden
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Voice AI calling in Vietnam: costs and setup",
   );
-  await expect(page.getByText("$1,947.00 public route example")).toBeVisible();
+  await expect(page.getByText("$1,947.00 for 10,000 outgoing minutes")).toBeVisible();
   await expect(page.getByRole("link", { name: /Compare phone line prices/ })).toHaveAttribute(
     "href",
     "/tools/sip-trunk-comparison/?country=vn&outbound=10000&inbound=0&numbers=0",

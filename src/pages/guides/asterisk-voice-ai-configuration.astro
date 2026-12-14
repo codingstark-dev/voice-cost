@@ -191,7 +191,7 @@ const structuredData = {
   <section class="section">
     <SectionHead
       label="call path"
-      title="Know which process owns each part"
+      title="Which part does what"
       description="Asterisk is the telephony edge. It should not contain your prompt, business workflow, or model credentials."
     />
     <ol class="call-path" aria-label="Asterisk Voice AI call path">
@@ -279,7 +279,7 @@ const structuredData = {
   <section class="section">
     <SectionHead
       label="4. RTP"
-      title="Make the media range boring and observable"
+      title="Keep the audio ports open and predictable"
       description="Asterisk selects RTP ports from the configured range. Open the same UDP range in the host firewall and upstream NAT, then verify the public address placed in SDP."
     />
     <ConfigBlock
@@ -335,7 +335,7 @@ const structuredData = {
   <section class="section">
     <SectionHead
       label="Cloudflare boundary"
-      title="Use Cloudflare for the web control plane, not the PBX process"
+      title="Use Cloudflare for the web side, not the phone system"
       description="Cloudflare Workers can serve HTTP APIs and WebSockets, and Durable Objects can coordinate sessions. Asterisk still needs a Linux host that accepts SIP and RTP."
     />
     <div class="prose">
@@ -374,7 +374,7 @@ const structuredData = {
   <section class="section">
     <SectionHead
       label="go-live checks"
-      title="Prove signaling, routing, control, and media separately"
+      title="Test each step on its own before launch"
       description="Run the checks before placing a test call. During the call, turn on verbose PJSIP and RTP logging only long enough to isolate the problem."
     />
     <ConfigBlock title="Read-only checks" filename="Asterisk CLI" code={checks} />

@@ -17,7 +17,7 @@
   --signal: #2346d6;
   --signal-hover: #1a36ad;
   --signal-deep: #c9d4fa;
-  --cyan: #0f8a76;
+  --cyan: #0c7765;
   --amber: #8a5d00;
   --coral: #c2412d;
   --font-sans: "Geist Variable", system-ui, sans-serif;
@@ -3516,5 +3516,24 @@ main {
   .tool-group {
     grid-template-columns: 1fr;
     gap: var(--s5);
+  }
+}
+
+.provider-rows {
+  columns: 2;
+  column-gap: var(--s10);
+}
+
+.provider-rows li {
+  break-inside: avoid;
+}
+
+.home-split .home-author-kicker {
+  margin-top: var(--s10);
+}
+
+@media (max-width: 820px) {
+  .provider-rows {
+    columns: 1;
   }
 }
