@@ -3084,10 +3084,12 @@ main {
   margin-top: var(--s8);
 }
 
+/* Full-bleed band without 100vw width, so a desktop scrollbar never adds sideways scroll. */
 .home-band {
-  margin-inline: calc(50% - 50vw);
-  padding: var(--s16) max(clamp(16px, 4vw, 32px), calc(50vw - 558px)) var(--s12);
+  padding: var(--s16) 0 var(--s12);
   background: var(--surface-signal);
+  box-shadow: 0 0 0 100vmax var(--surface-signal);
+  clip-path: inset(0 -100vmax);
 }
 
 .home-band-head,
