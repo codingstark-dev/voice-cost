@@ -29,21 +29,22 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="platform alternative profile"
-    title={`${alternative.name}.`}
+    eyebrow="Voice AI platform"
+    title={`${alternative.name}: pricing, features and alternatives`}
+    crumb={alternative.name}
     description={alternative.summary}
-    parent={{ href: "/alternatives/", label: "alternatives" }}
+    parent={{ href: "/alternatives/", label: "Alternatives" }}
   >
     <div class="cluster hero-actions">
-      <a class="button button-primary" href={alternative.pricingUrl}>check current pricing →</a>
-      <a class="button" href={alternative.sourceUrl}>visit platform ↗</a>
+      <a class="button button-primary" href={alternative.pricingUrl}>Check current pricing →</a>
+      <a class="button" href={alternative.sourceUrl}>Visit website ↗</a>
     </div>
   </PageHero>
 
   <section class="section">
     <SectionHead
       label="public snapshot"
-      title="Understand the commercial shape"
+      title="How it charges you"
       description={`Vendor pages checked ${DIRECTORY_VERIFIED_AT}. Pricing, availability, and included components can change without notice.`}
     />
     <div class="data-strip">

@@ -24,10 +24,11 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="speech-to-speech calculator"
-    title="Realtime voice costs both ways."
-    description="Model native audio-in/audio-out systems separately from an STT → LLM → TTS pipeline. Adjust the caller-to-agent talk ratio and see every material layer."
-    parent={{ href: "/tools/", label: "tools" }}
+    eyebrow="Voice-to-voice AI"
+    title="Realtime voice AI cost calculator"
+    crumb="Realtime voice cost"
+    description="For AI models that hear and speak audio directly (like GPT-Realtime or Gemini Live), instead of the listen → think → speak setup. Set how much the caller talks versus the AI and see every cost."
+    parent={{ href: "/tools/", label: "All tools" }}
   />
 
   <section class="section">
@@ -37,7 +38,7 @@ const structuredData = {
   <section class="section">
     <SectionHead
       label="how to read it"
-      title="Connected time is not billed audio time"
+      title="Call length isn't the same as billed audio"
       description="A five-minute call contains caller speech, generated agent speech, and silence. Realtime providers may bill input and output audio at different token rates, while the platform and carrier usually bill connected time."
     />
     <article class="prose">

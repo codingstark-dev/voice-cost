@@ -24,7 +24,8 @@ const structuredData = {
 ---
 
 <BaseLayout title={template.title} description={template.goal} structuredData={structuredData}>
-  <PageHero eyebrow="industry call flow" title={`${template.name}.`} description={template.goal} parent={{ href: "/templates/", label: "templates" }} />
+  <PageHero eyebrow="Industry call template" title={`${template.name} call template`}
+    crumb={template.name} description={template.goal} parent={{ href: "/templates/", label: "Templates" }} />
 
   <section class="section">
     <SectionHead label="opening" title="Set context before collecting data" description={template.opening} />
@@ -51,9 +52,9 @@ const structuredData = {
   <section class="section">
     <SectionHead label="make it yours" title="Turn this outline into a testable flow" description="Build the sequence, define launch gates, then check the local calling rules." />
     <div class="cluster">
-      <a class="button button-primary" href="/tools/voice-ai-call-flow-builder/">open call-flow builder →</a>
-      <a class="button" href="/tools/voice-ai-production-readiness/">check readiness →</a>
-      <a class="button" href="/compliance/">country guides →</a>
+      <a class="button button-primary" href="/tools/voice-ai-call-flow-builder/">Open the call flow builder →</a>
+      <a class="button" href="/tools/voice-ai-production-readiness/">Check my readiness →</a>
+      <a class="button" href="/compliance/">Country guides →</a>
     </div>
   </section>
 </BaseLayout>

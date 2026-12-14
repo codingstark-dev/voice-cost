@@ -17,9 +17,11 @@ test("country directory exposes every supported market and useful country eviden
   await expect(page.locator("[data-market-count]")).toHaveText("6 countries shown");
 
   await page.goto("/countries/vietnam/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Voice AI calling in Vietnam.");
-  await expect(page.getByText("$1,947.00 public route example")).toBeVisible();
-  await expect(page.getByRole("link", { name: /prefilled SIP estimate/ })).toHaveAttribute(
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Voice AI calling in Vietnam: costs and setup",
+  );
+  await expect(page.getByText("$1,947.00 for 10,000 outgoing minutes")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Compare phone line prices/ })).toHaveAttribute(
     "href",
     "/tools/sip-trunk-comparison/?country=vn&outbound=10000&inbound=0&numbers=0",
   );
@@ -60,7 +62,7 @@ test("pricing watch filters the current baseline and publishes RSS", async ({ pa
 
 test("Call Doctor diagnoses samples locally without putting logs in the URL", async ({ page }) => {
   await page.goto("/tools/voice-ai-call-doctor/");
-  await page.getByRole("button", { name: "sample: one-way audio" }).click();
+  await page.getByRole("button", { name: "Sample: one-way audio" }).click();
   await expect(page.locator(".doctor-finding")).toHaveCount(1);
   await expect(page.locator(".doctor-finding")).toContainText("RTP is missing or timing out");
   expect(page.url()).toBe("http://127.0.0.1:4321/tools/voice-ai-call-doctor/");

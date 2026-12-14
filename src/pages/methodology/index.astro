@@ -19,16 +19,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   description="Inspect the formulas, assumptions, source URLs, and verification date behind Voice OSS calculators and comparison pages."
 >
   <PageHero
-    eyebrow="open methodology"
-    title="Every estimate should be auditable."
-    description={`The data catalog is a dated public-price snapshot, verified ${VERIFIED_AT}. Formulas are intentionally small, visible, and reproducible.`}
-    parent={{ href: "/methodology/", label: "methodology" }}
+    eyebrow="Open methodology"
+    title="How we check Voice AI prices"
+    crumb="How we check prices"
+    description={`Every price is a dated copy of a public pricing page, last checked ${VERIFIED_AT}. The formulas are small, visible and easy to reproduce.`}
+    parent={{ href: "/methodology/", label: "How we check prices" }}
   />
 
   <section class="section">
     <SectionHead
       label="cost model"
-      title="Monthly cost is the sum of active layers"
+      title="Monthly cost is every part added together"
       description="Bundled platforms zero out separate STT, LLM, and TTS layers. Plan-based platforms apply included minutes before overage."
     />
     <article class="prose">
@@ -90,7 +91,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   <section class="section">
     <SectionHead
       label="source registry"
-      title="Primary pricing pages"
+      title="Where every price comes from"
       description="Follow the provider page for the final word. Pricing can change without versioned APIs or advance notice."
     />
     <ul class="source-list">

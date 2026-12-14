@@ -25,10 +25,11 @@ const guides = [
   description="Practical Voice AI guides for pricing, stack architecture, Asterisk SIP trunking, ARI, media bridging, security, and production deployment."
 >
   <PageHero
-    eyebrow="field guides"
-    title="Build the bill, then build the call."
-    description="Long-form, source-linked guides for the decisions that calculators cannot make alone: cost boundaries, telephony architecture, media transport, and production safety."
-    parent={{ href: "/guides/", label: "guides" }}
+    eyebrow="Guides"
+    title="Voice AI guides: costs, phone systems and launch"
+    crumb="Guides"
+    description="In-depth guides for the decisions a calculator can't make for you: what is and isn't in the price, how the phone side works, how audio reaches the AI, and how to launch safely."
+    parent={{ href: "/guides/", label: "Guides" }}
   />
 
   <section class="section">
@@ -38,7 +39,7 @@ const guides = [
       description="Start with the cost guide when choosing a stack. Use the Asterisk guide when you need a provider-neutral telephony edge."
     />
     <div class="tool-grid guide-grid">
-      {guides.map((guide, index) => <ToolCard index={`0${index + 1}`} {...guide} />)}
+      {guides.map((guide, index) => <ToolCard index={String(index + 1).padStart(2, "0")} {...guide} />)}
     </div>
   </section>
 </BaseLayout>

@@ -31,10 +31,11 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="latency benchmark lab"
-    title="Replace a latency guess with 6 timestamps."
-    description="Enter production trace offsets, import JSON, or use the browser stopwatch during a test call. The result keeps each boundary separate so the slowest service is visible."
-    parent={{ href: "/tools/", label: "tools" }}
+    eyebrow="Speed test"
+    title="Voice AI latency benchmark: measure your own agent"
+    crumb="Latency benchmark"
+    description="Enter timings from a test call, import them as JSON, or use the stopwatch while you talk. Each step is timed separately so the slowest service stands out."
+    parent={{ href: "/tools/", label: "All tools" }}
   />
 
   <section class="section">
@@ -98,7 +99,7 @@ const structuredData = {
   <section class="section">
     <SectionHead
       label="trace contract"
-      title="Use the same event definition in every provider test"
+      title="Time every provider the same way"
       description="Start the clock when caller speech actually ends. Measure endpoint decision, final transcript, first model token, first audio byte received by the runtime, and first audio that can be played to the caller."
     />
   </section>

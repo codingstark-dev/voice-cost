@@ -271,3 +271,24 @@ export function estimateTurnLatency(input: TurnLatencyInput) {
     largestMs,
   } as const;
 }
+
+export type SetupSummaryInput = {
+  readonly label: string;
+  readonly platform: string;
+  readonly monthly: number;
+  readonly perMinute: number;
+};
+
+/** One plain-language sentence naming the cheapest setup, for the calculator's answer box. */
+export function describeCheapest(setups: readonly SetupSummaryInput[]): string {
+  const sorted = [...setups].sort((left, right) => left.monthly - right.monthly);
+  const cheapest = sorted[0];
+  const priciest = sorted.at(-1);
+  if (cheapest === undefined || priciest === undefined) return "";
+  const usd = (value: number) => `$${Math.round(value).toLocaleString("en-US")}`;
+  const lead = `${cheapest.label} (${cheapest.platform}) is cheapest at about ${usd(cheapest.monthly)} a month, ${(cheapest.perMinute * 100).toFixed(1)}¢ per minute.`;
+  const gap = priciest.monthly - cheapest.monthly;
+  // Under a dollar apart reads as a tie, not a saving worth naming.
+  if (gap < 1) return `${lead} All three setups cost about the same.`;
+  return `${lead} That's ${usd(gap)} a month less than ${priciest.label} (${priciest.platform}).`;
+}

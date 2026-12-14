@@ -27,10 +27,11 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="Asterisk config generator"
-    title="Build the files between your SIP trunk and Voice AI runtime."
-    description="Enter the trunk, network, dialplan, and media details. The generator creates 6 inspectable files and never asks for a SIP or ARI password."
-    parent={{ href: "/tools/", label: "tools" }}
+    eyebrow="Setup files"
+    title="Asterisk Voice AI configuration generator"
+    crumb="Asterisk setup files"
+    description="Enter your phone provider, network and call-routing details. You get 6 ready-to-check setup files, and it never asks for a SIP or ARI password."
+    parent={{ href: "/tools/", label: "All tools" }}
   >
     <div class="cluster hero-actions">
       <a class="button button-primary" href="#generator">Generate configuration</a>
@@ -172,7 +173,7 @@ const structuredData = {
   <section class="section">
     <SectionHead
       label="before restart"
-      title="Treat generated files as a checked starting point"
+      title="Check the files before you restart"
       description="Carrier authentication, inbound DID routing, firewall rules, TLS, SRTP, codec negotiation, and module availability still depend on your provider and Asterisk build."
     />
     <div class="guide-facts">

@@ -8,6 +8,7 @@ test("stack calculator keeps every scenario field in a reloadable URL", async ({
   await page.goto("/calculator/");
 
   await page.locator('[name="averageCallMinutes"]').fill("8");
+  await page.locator('[data-stack="a"] .stack-parts summary').click();
   await page.locator('[name="a-sttId"]').selectOption("elevenlabs-scribe-realtime");
   await page.locator('[name="a-llmId"]').selectOption("gpt-5-2");
   await page.locator('[name="a-ttsId"]').selectOption("elevenlabs-flash");
@@ -18,6 +19,7 @@ test("stack calculator keeps every scenario field in a reloadable URL", async ({
   await page.reload();
 
   await expect(page.locator('[name="averageCallMinutes"]')).toHaveValue("8");
+  await page.locator('[data-stack="a"] .stack-parts summary').click();
   await expect(page.locator('[name="a-sttId"]')).toHaveValue("elevenlabs-scribe-realtime");
   await expect(page.locator('[name="a-llmId"]')).toHaveValue("gpt-5-2");
   await expect(page.locator('[name="a-ttsId"]')).toHaveValue("elevenlabs-flash");
@@ -28,16 +30,16 @@ test("stack calculator keeps every scenario field in a reloadable URL", async ({
 test("stack calculator presets, reset, and CSV export are usable", async ({ page }) => {
   await page.goto("/calculator/");
 
-  await page.getByRole("button", { name: "Scale 100k" }).click();
+  await page.getByRole("button", { name: /Busy call centre/ }).click();
   await expect(page.locator('[name="monthlyMinutes"]')).toHaveValue("100000");
   await expect(page).toHaveURL(/monthlyMinutes=100000/);
 
   const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Export CSV" }).click();
+  await page.getByRole("button", { name: "Download CSV" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("voice-ai-cost-comparison.csv");
 
-  await page.getByRole("button", { name: "Reset scenario" }).click();
+  await page.getByRole("button", { name: "Start over" }).click();
   await expect(page.locator('[name="monthlyMinutes"]')).toHaveValue("10000");
 });
 
@@ -84,7 +86,7 @@ test("Asterisk guide exposes the call path, safe config, and downloadable exampl
   await page.goto("/guides/asterisk-voice-ai-configuration/");
 
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Asterisk configuration for Voice AI",
+    "set up Asterisk for Voice AI",
   );
   await expect(page.getByText("SIP carrier", { exact: true })).toBeVisible();
   await expect(page.getByText("ARI control app", { exact: true })).toBeVisible();
@@ -179,15 +181,13 @@ test("stack recommender changes from managed launch to self-hosted telephony con
   await expect(page).toHaveURL(/requireOpenSource=1/);
 });
 
-test("desktop tools directory fills its final row without an empty grid cell", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
+test("tools directory groups every tool under one job", async ({ page }) => {
   await page.goto("/tools/");
 
-  const cards = page.locator(".tool-grid > .tool-card");
-  await expect(cards).toHaveCount(19);
-  const grid = await page.locator(".tool-grid").boundingBox();
-  const last = await cards.last().boundingBox();
-  expect(last?.width ?? 0).toBeGreaterThan((grid?.width ?? 0) * 0.9);
+  for (const id of ["costs", "plan", "fix"]) {
+    await expect(page.locator(`#${id} h2`)).toBeVisible();
+  }
+  await expect(page.locator(".tool-group .tool-rows a")).toHaveCount(19);
 });
 
 test("SIP comparison ranks only complete, editable quotes", async ({ page }) => {

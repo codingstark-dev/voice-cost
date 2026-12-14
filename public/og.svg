@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <title>Voice AI costs, decoded</title>
-  <rect width="1200" height="630" fill="#0a0a0a"/>
-  <g stroke="#24251f" stroke-width="1">
-    <path d="M0 90h1200M0 180h1200M0 270h1200M0 360h1200M0 450h1200M0 540h1200"/>
-    <path d="M100 0v630M200 0v630M300 0v630M400 0v630M500 0v630M600 0v630M700 0v630M800 0v630M900 0v630M1000 0v630M1100 0v630"/>
-  </g>
-  <text x="88" y="110" fill="#7a7a72" font-family="monospace" font-size="24">~ voice.oss.codes main ❯</text>
-  <text x="88" y="260" fill="#e8e8e2" font-family="monospace" font-size="72" letter-spacing="-5">Voice AI costs,</text>
-  <text x="88" y="348" fill="#c8f55a" font-family="monospace" font-size="72" letter-spacing="-5">decoded.</text>
-  <path d="M90 475h105l25-55 35 105 52-165 46 124 35-80 52 120 38-70 62 21 40-82 45 130 58-125 45 100 38-66 34 43h125" fill="none" stroke="#c8f55a" stroke-width="5"/>
-  <text x="88" y="584" fill="#7a7a72" font-family="monospace" font-size="22">open pricing data · calculators · comparisons · guides</text>
+  <title>How much does Voice AI really cost?</title>
+  <rect width="1200" height="630" fill="#f7f8f5"/>
+  <text x="88" y="96" fill="#3c423d" font-family="monospace" font-size="24">oss.codes<tspan fill="#2346d6">/voice</tspan></text>
+  <text font-family="Georgia, 'Source Serif 4', serif" font-size="92" fill="#111412" letter-spacing="-3">
+    <tspan x="88" y="232">How much does</tspan>
+    <tspan x="88" y="322">Voice AI <tspan fill="#2346d6" font-style="italic">really</tspan></tspan>
+    <tspan x="88" y="412">cost?</tspan>
+  </text>
+  <path d="M88 466h1024" stroke="#b9c0b8"/>
+  <text x="88" y="548" fill="#3c423d" font-family="sans-serif" font-size="30">Usually <tspan fill="#111412" font-weight="600">7–30¢ a minute</tspan>, all in.</text>
+  <rect x="824" y="496" width="288" height="62" rx="31" fill="#2346d6"/>
+  <text x="968" y="536" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="600" text-anchor="middle">Estimate my cost →</text>
 </svg>

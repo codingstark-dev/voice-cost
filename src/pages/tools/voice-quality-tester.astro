@@ -21,10 +21,11 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="audio quality tester"
-    title="Inspect the audio before blaming the model."
-    description="Upload a call sample or record your microphone. The browser decodes it locally and reports signal-level problems that commonly damage transcription and playback."
-    parent={{ href: "/tools/", label: "tools" }}
+    eyebrow="Audio check"
+    title="Voice AI audio quality tester"
+    crumb="Audio quality check"
+    description="Upload a call recording or use your microphone. It is analysed in your browser and flags audio problems that often confuse speech recognition or playback."
+    parent={{ href: "/tools/", label: "All tools" }}
   />
 
   <section class="section">
@@ -69,7 +70,7 @@ const structuredData = {
   <section class="section">
     <SectionHead
       label="scope"
-      title="Signal checks are not a MOS score"
+      title="A clean signal doesn't guarantee a good-sounding call"
       description="This tool detects basic amplitude, silence, clipping, channel, and sample-rate issues. It does not measure packet loss, jitter, echo, intelligibility, transcription accuracy, or perceptual call quality."
     />
   </section>

@@ -9,10 +9,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   description="Calculate how many simultaneous Voice AI calls and provider concurrency lines you need from monthly volume, handle time, and peak factor."
 >
   <PageHero
-    eyebrow="capacity planner"
-    title="Turn call volume into concurrent lines."
-    description="Average traffic hides the burst. Model monthly calls, handle time, business hours, and your peak-to-average ratio to size a safer concurrency limit."
-    parent={{ href: "/tools/", label: "tools" }}
+    eyebrow="Capacity planner"
+    title="How many calls at once? Voice AI concurrency calculator"
+    crumb="Concurrency calculator"
+    description="Averages hide your busiest moments. Enter monthly calls, call length, opening hours and how much busier your peak is, to see how many simultaneous calls to plan for."
+    parent={{ href: "/tools/", label: "All tools" }}
   />
 
   <section class="section">
@@ -59,7 +60,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   <section class="section">
     <SectionHead
       label="formula"
-      title="Concurrency is occupied minutes divided by available minutes"
+      title="How the number is worked out"
       description="Monthly call minutes are spread over your operating window, then multiplied by a peak factor. The result is rounded up because partial lines cannot accept calls."
     />
     <div class="prose">

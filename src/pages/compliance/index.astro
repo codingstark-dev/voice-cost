@@ -20,10 +20,11 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="country compliance"
-    title="Know the calling rules before you dial."
-    description="Practical starting checklists for consent, disclosure, recording, suppression, privacy, and evidence. Verify the exact use case with qualified counsel before launch."
-    parent={{ href: "/compliance/", label: "compliance" }}
+    eyebrow="Calling rules"
+    title="Voice AI calling rules by country"
+    crumb="Calling rules"
+    description="Starting checklists for consent, telling callers they are speaking to an AI, recording, do-not-call lists, privacy and keeping records. Check your exact use case with a qualified lawyer before launch."
+    parent={{ href: "/compliance/", label: "Calling rules" }}
   />
 
   <section class="section">
@@ -39,7 +40,7 @@ const structuredData = {
     <div class="tool-grid guide-grid">
       {complianceGuides.map((guide, index) => (
         <ToolCard
-          index={`0${index + 1}`}
+          index={String(index + 1).padStart(2, "0")}
           title={guide.name}
           description={guide.summary}
           href={`/compliance/${guide.slug}/`}

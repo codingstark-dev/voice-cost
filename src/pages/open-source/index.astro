@@ -24,21 +24,22 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="open-source directory"
-    title="Own the voice agent runtime."
-    description={`A source-checked map of ${frameworks.length} open frameworks and libraries for realtime voice agents. Licenses and maintenance signals checked ${DIRECTORY_VERIFIED_AT}.`}
-    parent={{ href: "/open-source/", label: "open source" }}
+    eyebrow="Open-source directory"
+    title="Open-source voice AI frameworks you can host yourself"
+    crumb="Open-source options"
+    description={`${frameworks.length} free, open-source frameworks for building real-time voice agents, with their licenses and links to the code. Checked ${DIRECTORY_VERIFIED_AT}.`}
+    parent={{ href: "/open-source/", label: "Open-source options" }}
   >
     <div class="cluster hero-actions">
-      <a class="button button-primary" href="#frameworks">browse frameworks →</a>
-      <a class="button" href="/alternatives/">compare hosted platforms</a>
+      <a class="button button-primary" href="#frameworks">Browse open-source options →</a>
+      <a class="button" href="/alternatives/">Compare hosted platforms</a>
     </div>
   </PageHero>
 
   <section class="section" id="frameworks">
     <SectionHead
       label="verified projects"
-      title="Framework is not the same as platform"
+      title="A framework is a toolkit, not a finished service"
       description="Some projects provide a media pipeline; others include telephony, a visual builder, or deployment. The missing operational layers still become part of your cost."
     />
     <div class="provider-grid directory-grid">
@@ -62,7 +63,7 @@ const structuredData = {
   <section class="section">
     <SectionHead
       label="selection rule"
-      title="Choose the boundary you want to own"
+      title="Decide how much you want to run yourself"
       description="A lower platform bill can mean a larger engineering and operations bill. Start with media ownership, telephony, deployment, and compliance before comparing model integrations."
     />
     <div class="data-strip">

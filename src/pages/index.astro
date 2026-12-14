@@ -1,135 +1,95 @@
 ---
-import SectionHead from "../components/SectionHead.astro";
-import ToolCard from "../components/ToolCard.astro";
+import FaqList from "../components/FaqList.astro";
 import { comparisons, defaultScenario, platforms, VERIFIED_AT } from "../data/pricing";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { calculateStack } from "../lib/calculate";
 
-const featured = ["vapi", "retell", "bland-start"] as const;
-const estimates = featured.map((platformId) => ({
-  platform: platforms.find((platform) => platform.id === platformId),
-  estimate: calculateStack({ ...defaultScenario, platformId }),
+const usd = (value: number) => `$${Math.round(value).toLocaleString("en-US")}`;
+const cents = (perMinute: number) => `${(perMinute * 100).toFixed(1)}¢`;
+const nameOf = (id: string) => platforms.find((platform) => platform.id === id)?.name ?? id;
+
+const example = calculateStack({ ...defaultScenario, platformId: "vapi" });
+const others = (["retell", "bland-start"] as const).map((platformId) => ({
+  name: nameOf(platformId),
+  monthly: calculateStack({ ...defaultScenario, platformId }).monthly,
 }));
-const tools = [
+const billParts = [
+  { label: "Platform", note: "runs the agent", value: example.breakdown.platform },
+  { label: "Listening", note: "speech to text", value: example.breakdown.stt },
+  { label: "Thinking", note: "the AI model", value: example.breakdown.llm },
+  { label: "Speaking", note: "text to speech", value: example.breakdown.tts },
+  { label: "Phone line", note: "Twilio, US", value: example.breakdown.carrier },
+];
+
+const toolGroups = [
   {
-    title: "Stack cost calculator",
-    description: "Compare three configurable stacks with itemized platform, model, carrier, and recording costs.",
-    href: "/calculator/",
+    id: "costs",
+    label: "Estimate costs",
+    question: "What will my bill be?",
+    links: [
+      { href: "/calculator/", label: "Voice AI cost calculator" },
+      { href: "/tools/voice-ai-roi-calculator/", label: "AI vs. human agents" },
+      { href: "/tools/realtime-voice-cost-calculator/", label: "Realtime voice cost" },
+      { href: "/tools/cost-per-successful-call-calculator/", label: "Cost per successful call" },
+      { href: "/tools/country-telephony-cost-calculator/", label: "Phone line cost by country" },
+      { href: "/tools/sip-trunk-comparison/", label: "SIP trunk comparison" },
+      { href: "/countries/", label: "Cost by country" },
+    ],
   },
   {
-    title: "Realtime voice calculator",
-    description: "Estimate native audio-in/audio-out costs across GPT-Realtime and Gemini Live models.",
-    href: "/tools/realtime-voice-cost-calculator/",
+    id: "plan",
+    label: "Plan your launch",
+    question: "What do I need to go live?",
+    links: [
+      { href: "/tools/voice-ai-stack-recommender/", label: "Which setup fits me?" },
+      { href: "/tools/concurrency-calculator/", label: "How many calls at once?" },
+      { href: "/tools/voice-ai-architecture-builder/", label: "Architecture builder" },
+      { href: "/tools/voice-ai-call-flow-builder/", label: "Call flow builder" },
+      { href: "/compliance/", label: "Calling rules by country" },
+      { href: "/tools/voice-ai-production-readiness/", label: "Launch checklist" },
+    ],
   },
   {
-    title: "Concurrency planner",
-    description: "Turn monthly calls, handle time, and peak traffic into the number of lines you need.",
-    href: "/tools/concurrency-calculator/",
+    id: "fix",
+    label: "Fix call problems",
+    question: "Why is my call slow or silent?",
+    links: [
+      { href: "/tools/voice-ai-call-doctor/", label: "Call Doctor" },
+      { href: "/tools/voice-ai-latency-calculator/", label: "Why does the AI pause?" },
+      { href: "/tools/voice-quality-tester/", label: "Audio quality check" },
+      { href: "/tools/voice-ai-latency-benchmark/", label: "Measure your agent's speed" },
+      { href: "/tools/asterisk-config-generator/", label: "Phone system setup files" },
+      { href: "/tools/asterisk-troubleshooter/", label: "Asterisk troubleshooter" },
+    ],
+  },
+] as const;
+
+const comparisonNotes: Record<string, string> = {
+  "vapi-vs-retell": "two pay-per-minute platforms",
+  "livekit-vs-pipecat": "open source you can host yourself",
+  "bland-vs-vapi": "all-in price vs. pick your parts",
+};
+
+const faqs = [
+  {
+    question: "How much does a Voice AI phone agent cost per minute?",
+    answer:
+      "Usually 7–30¢ per connected minute in total, at public list prices. That covers the platform, speech recognition, the AI model, the synthetic voice and the phone line. At 10,000 minutes a month, that's roughly $700–$3,000.",
   },
   {
-    title: "Telephony calculator",
-    description: "Estimate inbound and outbound carrier spend with call recording and phone numbers.",
-    href: "/tools/telephony-cost-calculator/",
+    question: "Why is a $0.05/min platform not really $0.05 a minute?",
+    answer:
+      "That price is only the platform fee. The AI model, the voice and the phone line are billed on top, so the real total is often double or triple the headline rate.",
   },
   {
-    title: "Voice AI ROI",
-    description: "Compare automated call costs against fully loaded human-agent time.",
-    href: "/tools/voice-ai-roi-calculator/",
+    question: "Is it cheaper to build it myself with open source?",
+    answer:
+      "It can be, once you have steady call volume. The software is free, but servers start around $143 a month, and you also pay for engineering, on-call support and monitoring. It makes most sense when traffic is steady or you need full control over your data.",
   },
   {
-    title: "Cost per successful call",
-    description: "Model the full funnel from attempts to connected and successful outcomes.",
-    href: "/tools/cost-per-successful-call-calculator/",
-  },
-  {
-    title: "Voice AI latency",
-    description: "Budget endpointing, STT, LLM, TTS, and network delay for each spoken turn.",
-    href: "/tools/voice-ai-latency-calculator/",
-  },
-  {
-    title: "Country telephony cost",
-    description: "Compare public carrier assumptions for the US, UK, Australia, India, and Singapore.",
-    href: "/tools/country-telephony-cost-calculator/",
-  },
-  {
-    title: "Voice AI stack recommender",
-    description: "Shortlist managed, hybrid, and self-hosted stacks with inspectable scoring rules.",
-    href: "/tools/voice-ai-stack-recommender/",
-  },
-  {
-    title: "Asterisk config generator",
-    description: "Create PJSIP, dialplan, RTP, ARI, and external-media files without collecting secrets.",
-    href: "/tools/asterisk-config-generator/",
-  },
-  {
-    title: "Provider pricing index",
-    description: "Browse source-linked pricing snapshots and understand what each advertised rate includes.",
-    href: "/pricing/",
-  },
-  {
-    title: "Voice AI cost guide",
-    description: "Learn the six layers that determine real cost per connected minute.",
-    href: "/guides/voice-ai-cost-guide/",
-  },
-  {
-    title: "Asterisk configuration",
-    description: "Build the SIP, PJSIP, ARI, RTP, NAT, and external-media path for a real call.",
-    href: "/guides/asterisk-voice-ai-configuration/",
-  },
-  {
-    title: "OSS framework directory",
-    description: "Compare TEN Framework, Pipecat, LiveKit Agents, Bolna, Dograh, and other open runtimes.",
-    href: "/open-source/",
-  },
-  {
-    title: "Global platform alternatives",
-    description: "Find Voice AI platforms across India, the United States, and Europe, with official sources.",
-    href: "/alternatives/",
-  },
-  {
-    title: "SIP trunk comparison",
-    description: "Compare editable carrier assumptions by country without pretending every route has a public rate.",
-    href: "/tools/sip-trunk-comparison/",
-  },
-  {
-    title: "Architecture builder",
-    description: "Turn your carrier, runtime, intelligence, deployment, and region choices into a shareable call path.",
-    href: "/tools/voice-ai-architecture-builder/",
-  },
-  {
-    title: "Production readiness",
-    description: "Find missing compliance, security, reliability, capacity, and launch gates.",
-    href: "/tools/voice-ai-production-readiness/",
-  },
-  {
-    title: "Country compliance",
-    description: "Start reviews for Voice AI calls in the US, India, EU, and UK from regulator sources.",
-    href: "/compliance/",
-  },
-  {
-    title: "Industry call templates",
-    description: "Use focused flows for healthcare, real estate, payments, restaurants, recruiting, and support.",
-    href: "/templates/",
-  },
-  {
-    title: "Pricing snapshot history",
-    description: "Trace when a public pricing assumption entered the Voice OSS dataset.",
-    href: "/pricing/history/",
-  },
-  {
-    title: "Country deployment guides",
-    description: "Plan costs, carrier validation, languages, caller identity, and launch checks across 29 countries.",
-    href: "/countries/",
-  },
-  {
-    title: "Public latency benchmarks",
-    description: "Compare published evidence by full voice turn, orchestration path, or carrier network scope.",
-    href: "/benchmarks/",
-  },
-  {
-    title: "Voice AI Call Doctor",
-    description: "Turn common SIP, RTP, ARI, codec, ICE, and media log signatures into the next useful checks.",
-    href: "/tools/voice-ai-call-doctor/",
+    question: "Are these prices quotes?",
+    answer:
+      "No. They are public list prices for self-serve plans. Annual contracts and enterprise deals are often cheaper. Use the estimate to compare options, then confirm with the provider.",
   },
 ] as const;
 
@@ -141,155 +101,153 @@ const structuredData = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Any",
   description:
-    "Open Voice AI pricing calculators, provider comparisons, and planning tools with source-linked data.",
+    "Free Voice AI cost calculators, provider price comparisons and planning tools with source-linked data.",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 };
 ---
 
 <BaseLayout
   title="Voice OSS: Open Voice AI pricing calculators"
-  description="Compare Voice AI platforms, model stacks, telephony, latency, call outcomes, concurrency, and ROI with open formulas and source-linked data."
+  description="See what an AI phone agent really costs per minute. Free calculators compare Vapi, Retell, Bland, ElevenLabs and open-source setups, with every price linked to its source."
   structuredData={structuredData}
 >
-  <section class="hero">
-    <div>
-      <span class="eyebrow">open Voice AI economics</span>
-      <h1>Voice AI costs, <em>decoded.</em></h1>
-      <p class="lead">
-        Build a real per-minute estimate across platform, speech, intelligence, carrier, and
-        recording. Every number is inspectable. Every source is public.
+  <section class="home-hero">
+    <p class="home-kicker">A free calculator · prices checked {VERIFIED_AT}</p>
+    <h1>How much does Voice AI <em>really</em> cost?</h1>
+    <p class="home-answer">
+      Most AI phone agents end up at <strong>7–30¢ a minute</strong> once you add every piece. We add
+      it all up for you, and link every price to its source.
+    </p>
+    <div class="cluster home-actions">
+      <a class="button button-primary" href="/calculator/">Estimate my cost →</a>
+      <a class="button" href="/guides/voice-ai-cost-guide/">How pricing works</a>
+    </div>
+  </section>
+
+  <section class="home-band" aria-labelledby="bill-title">
+    <div class="home-band-head">
+      <h2 id="bill-title">Where the money goes, in one line</h2>
+      <p class="home-kicker">Example · 10,000 min a month on {nameOf("vapi")}</p>
+    </div>
+    <ol class="bill-line">
+      {
+        billParts.map((part) => (
+          <li>
+            <strong>{usd(part.value)}</strong>
+            <span class="bill-label">{part.label}</span>
+            <span class="bill-note">{part.note}</span>
+          </li>
+        ))
+      }
+      <li class="bill-total">
+        <strong>{usd(example.monthly)}</strong>
+        <span class="bill-label">a month</span>
+        <span class="bill-note">≈ {cents(example.perMinute)} per minute</span>
+      </li>
+    </ol>
+    <p class="home-band-note">
+      Same calls on {others.map((other, index) => (
+        <>{index > 0 && " · on "}<strong>{other.name}: {usd(other.monthly)}</strong></>
+      ))}. The lowest advertised rate isn't always the lowest bill.{" "}
+      <a href="/calculator/">Try your own numbers →</a>
+    </p>
+  </section>
+
+  <section class="home-section" aria-labelledby="tools-title">
+    <div class="home-section-head">
+      <h2 id="tools-title">What do you need to figure out?</h2>
+      <p>
+        Free tools, sorted by the question you're trying to answer. No account, nothing to install.{" "}
+        <a href="/tools/">See all tools →</a>
       </p>
-      <div class="cluster hero-actions">
-        <a class="button button-primary" href="/calculator/">run the calculator →</a>
-        <a class="button" href="/guides/voice-ai-cost-guide/">read the cost guide</a>
-      </div>
     </div>
-
-    <div class="signal-console" aria-label="Example Voice AI cost signal">
-      <div class="console-bar">
-        <span class="console-dot"></span><span class="console-dot"></span
-        ><span class="console-dot"></span><span>live_cost_trace.log</span>
-      </div>
-      <div class="signal-stage">
-        <svg viewBox="0 0 600 180" role="img" aria-label="Stylized voice waveform">
-          <path
-            class="signal-path"
-            d="M4 94h55l18-38 27 77 34-122 31 91 25-56 36 93 31-58 42 19 30-64 32 102 39-92 33 70 25-47 24 31h80"
-            fill="none"
-            stroke="var(--signal)"
-            stroke-width="3"
-            vector-effect="non-scaling-stroke"
-          />
-        </svg>
-        <div class="live-readout">
-          <div><strong>10K</strong><span>minutes / month</span></div>
-          <div><strong>5.0</strong><span>avg call minutes</span></div>
-          <div><strong>{estimates.length}</strong><span>stacks compared</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="quick-estimate">
-    <SectionHead
-      label="01 / live sample"
-      title="What 10,000 outbound minutes can cost"
-      description="Same Deepgram, GPT-5 mini, integrated voice, and Twilio outbound assumptions. Bundled platforms include their speech and model layers."
-    />
-    <div class="data-strip" id="quick-estimate">
+    <div class="question-columns">
       {
-        estimates.map(({ platform, estimate }, index) => (
-          platform && (
-            <div class:list={["data-cell", { best: index === 0 }]}>
-              <span class="data-label">{platform.name}</span>
-              <strong class="data-value">${estimate.monthly.toLocaleString("en-US")}</strong>
-              <span class="cost-meta">${estimate.perMinute.toFixed(4)}/connected min</span>
-            </div>
-          )
-        ))
-      }
-      <div class="data-cell">
-        <span class="data-label">Data status</span>
-        <strong class="data-value">current</strong>
-        <span class="cost-meta">verified {VERIFIED_AT}</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <SectionHead
-      label="02 / tools"
-      title="Plan the whole call, not one line item"
-      description="Useful calculators and guides for the decisions before a Voice AI launch: stack selection, carrier spend, latency, burst capacity, outcome economics, and telephony deployment."
-    />
-    <div class="tool-grid">
-      {tools.map((tool, index) => <ToolCard index={`0${index + 1}`} {...tool} />)}
-    </div>
-  </section>
-
-  <section class="section">
-    <SectionHead
-      label="03 / providers"
-      title="Published rates, with context"
-      description="Advertised per-minute rates are rarely equivalent. These profiles explain whether the price includes infrastructure, STT, TTS, LLMs, telephony, or none of them."
-    />
-    <div class="provider-grid">
-      {
-        platforms.slice(0, 6).map((platform, index) => (
-          <a class="provider-card" href={`/pricing/${platform.slug}/`}>
-            <span class="card-index">{String(index + 1).padStart(2, "0")}</span>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-            <h3>{platform.name}</h3>
-            <p>{platform.summary}</p>
-          </a>
+        toolGroups.map((group, index) => (
+          <div id={group.id}>
+            <p class="home-kicker">{String(index + 1).padStart(2, "0")} · {group.label}</p>
+            <h3>{group.question}</h3>
+            <ul class="link-list">
+              {group.links.map((link) => (
+                <li><a href={link.href}><span>{link.label}</span><span aria-hidden="true">→</span></a></li>
+              ))}
+            </ul>
+          </div>
         ))
       }
     </div>
   </section>
 
-  <section class="section">
-    <SectionHead
-      label="04 / head-to-head"
-      title="Compare the choices people actually shortlist"
-      description="Each page explains the pricing structure, ownership trade-off, and a like-for-like 10,000-minute scenario."
-    />
-    <div class="comparison-grid">
+  <section class="home-section" aria-labelledby="providers-title">
+    <div class="home-section-head">
+      <h2 id="providers-title">What each provider actually charges</h2>
+      <p>
+        Advertised per-minute rates are rarely like for like. Some include the AI model, the voice
+        and the phone line; others include none of them. Each profile spells out what you get, with
+        the same 10,000-minute example.{" "}
+        <a href="/pricing/">Compare all provider prices →</a>
+      </p>
+    </div>
+    <ul class="link-list tool-rows provider-rows">
       {
-        comparisons.slice(0, 3).map((comparison, index) => (
-          <a class="comparison-card" href={`/compare/${comparison.slug}/`}>
-            <span class="card-index">{String(index + 1).padStart(2, "0")}</span>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-            <h3>{comparison.title}</h3>
-            <p>{comparison.description}</p>
-          </a>
+        platforms.map((platform) => (
+          <li>
+            <a href={`/pricing/${platform.slug}/`}>
+              <span>
+                <strong>{platform.name} pricing</strong>
+                <span class="tool-row-desc">{platform.summary}</span>
+              </span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </li>
         ))
       }
+    </ul>
+  </section>
+
+  <section class="home-section home-split">
+    <div>
+      <h2>Compare providers side by side</h2>
+      <p>
+        Same 10,000-minute example, with what you own, what you rent, and what's missing from the
+        headline price.
+      </p>
+      <ul class="link-list">
+        {
+          comparisons.slice(0, 3).map((comparison) => (
+            <li>
+              <a href={`/compare/${comparison.slug}/`}>
+                <span><strong>{comparison.title}</strong> <span class="muted">— {comparisonNotes[comparison.slug] ?? comparison.description}</span></span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="text-link" href="/pricing/">See all provider prices →</a>
+    </div>
+    <div>
+      <p class="home-kicker">Why trust these numbers</p>
+      <p class="trust-statement">
+        Every price links to the provider's own page, is checked by hand with a date, and runs through
+        formulas anyone can read. We don't sell any platform.
+      </p>
+      <a class="text-link" href="/methodology/">How we check prices →</a>
+      <p class="home-kicker home-author-kicker">Who's behind this</p>
+      <p>
+        Voice OSS is built by <strong>Himanshu Maurya</strong> (codingstark), who makes open-source
+        developer tools at OSS.codes and is working on an open-source Voice AI calling stack built on
+        Cloudflare. This site is the research and cost-modelling side of that work.
+      </p>
+      <p class="cluster">
+        <a class="text-link" href="/about/">About the project →</a>
+        <a class="text-link" href="https://github.com/codingstark-dev">Himanshu on GitHub ↗</a>
+      </p>
     </div>
   </section>
 
-  <section class="section">
-    <SectionHead
-      label="05 / open stack"
-      title="Economics now. Open call infrastructure next."
-      description="Voice OSS is created by Himanshu Maurya (codingstark), who is also working toward an open-source Voice AI calling stack designed around Cloudflare's edge platform."
-    />
-    <div class="creator-panel">
-      <div>
-        <span class="data-label">creator</span>
-        <h3>Himanshu Maurya <span>(codingstark)</span></h3>
-        <p>Builder of OSS.codes and practical open-source developer tools.</p>
-      </div>
-      <div>
-        <span class="data-label">active direction</span>
-        <p>
-          Realtime media, Workers, Durable Objects, WebSockets, and open agent adapters on a
-          Cloudflare-based stack. This site is the research and cost-modeling layer for that work.
-        </p>
-        <div class="cluster">
-          <a class="button button-primary" href="/about/">read the project note →</a>
-          <a class="button" href="https://github.com/codingstark-dev">follow on GitHub ↗</a>
-        </div>
-      </div>
-    </div>
+  <section class="home-section home-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Common questions</h2>
+    <FaqList items={faqs} />
   </section>
 </BaseLayout>

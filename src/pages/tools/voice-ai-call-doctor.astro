@@ -22,10 +22,11 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="local call diagnosis"
-    title="Turn a failed call log into the next useful checks."
-    description="Paste or open a text log. The rules run in your browser, match only known failure signatures, and never put the log in the URL."
-    parent={{ href: "/tools/", label: "tools" }}
+    eyebrow="Call Doctor"
+    title="Voice AI Call Doctor: find out why a call failed"
+    crumb="Call Doctor"
+    description="Paste or open a call log. It is checked in your browser against known problems, nothing is uploaded, and the log never goes into the page address."
+    parent={{ href: "/tools/", label: "All tools" }}
   />
 
   <section class="section">
@@ -52,10 +53,10 @@ const structuredData = {
             Open text file
             <input data-doctor-file type="file" accept=".txt,.log,text/plain" />
           </label>
-          <button class="button" type="button" data-doctor-sample="rtp">sample: one-way audio</button>
-          <button class="button" type="button" data-doctor-sample="auth">sample: auth</button>
-          <button class="button" type="button" data-doctor-sample="codec">sample: codec</button>
-          <button class="button button-primary" type="button" data-doctor-run>diagnose log →</button>
+          <button class="button" type="button" data-doctor-sample="rtp">Sample: one-way audio</button>
+          <button class="button" type="button" data-doctor-sample="auth">Sample: auth</button>
+          <button class="button" type="button" data-doctor-sample="codec">Sample: codec</button>
+          <button class="button button-primary" type="button" data-doctor-run>Check my log →</button>
         </div>
         <p class="privacy-note">
           Browser-only tool. No upload request is made by this page. Still redact credentials,
@@ -78,7 +79,7 @@ const structuredData = {
   <section class="section">
     <SectionHead
       label="boundaries"
-      title="A signature match is a lead, not proof"
+      title="A match is a clue, not proof"
       description="The tool recognizes common response codes and log phrases. It cannot inspect packets, carrier dashboards, firewall rules, or the actual audio path."
     />
     <div class="two-column-sections">

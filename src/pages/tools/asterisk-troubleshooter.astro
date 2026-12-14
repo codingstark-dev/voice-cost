@@ -23,10 +23,11 @@ const structuredData = {
   structuredData={structuredData}
 >
   <PageHero
-    eyebrow="Asterisk troubleshooting"
-    title="Start from the failed boundary, not a random config change."
-    description="Choose the symptom. The decision guide returns likely causes and the smallest commands needed to prove or reject them before you restart Asterisk."
-    parent={{ href: "/tools/", label: "tools" }}
+    eyebrow="Troubleshooting"
+    title="Asterisk Voice AI troubleshooter"
+    crumb="Asterisk troubleshooter"
+    description="Pick what went wrong. You get the likely causes and the smallest commands to confirm or rule each one out, before you restart anything."
+    parent={{ href: "/tools/", label: "All tools" }}
   />
 
   <section class="section">
@@ -67,7 +68,7 @@ const structuredData = {
   <section class="section">
     <SectionHead
       label="full guide"
-      title="Use the configuration guide when the symptom crosses boundaries"
+      title="When the problem spans several parts, use the full guide"
       description="PJSIP, dialplan, ARI, RTP, NAT, external media, WebSocket support, and security are documented together in the Asterisk deployment guide."
     />
     <a class="feature-link" href="/guides/asterisk-voice-ai-configuration/">

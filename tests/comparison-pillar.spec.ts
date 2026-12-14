@@ -12,17 +12,17 @@ test("comparison pillar answers the buying decision with source-backed data", as
 
   for (const heading of [
     "The short answer",
-    "One workload, six public pricing models",
+    "One workload, 7 public pricing models",
     "What the total includes",
-    "Pick the operating model first",
-    "Realtime voice changes the model bill",
+    "Decide how much you want to run yourself",
+    "Voice-to-voice AI is billed differently",
     "How this comparison was built",
   ]) {
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
   }
 
-  await expect(page.locator("[data-platform-row]")).toHaveCount(6);
-  await expect(page.locator('[data-comparison-source][href^="https://"]')).toHaveCount(6);
+  await expect(page.locator("[data-platform-row]")).toHaveCount(7);
+  await expect(page.locator('[data-comparison-source][href^="https://"]')).toHaveCount(7);
   await expect(page.locator("[data-lowest]:visible")).toHaveCount(2);
   for (const platform of ["pipecat", "livekit"]) {
     await expect(page.locator(`[data-platform-row="${platform}"] [data-lowest]`)).toBeVisible();
