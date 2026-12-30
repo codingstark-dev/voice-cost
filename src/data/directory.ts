@@ -1,4 +1,4 @@
-export const DIRECTORY_VERIFIED_AT = "2026-07-17";
+export const DIRECTORY_VERIFIED_AT = "2026-12-29";
 
 export const frameworks = [
   {
@@ -217,6 +217,21 @@ export const alternatives = [
       "Enterprise call operations with specialized collections or customer-service workflows.",
     sourceUrl: "https://skit.ai/",
     pricingUrl: "https://skit.ai/contact-us/",
+  },
+  {
+    slug: "voice-infra-by-miraiminds",
+    name: "Voice Infra by miraiminds",
+    region: "India",
+    market: "India-first",
+    model: "Hosted all-in-one",
+    priceNote:
+      "₹5/min pay as you go with phone line; ₹1/min on a ₹1,50,000/month commitment, plus ₹0.20 call insights (on by default) and ₹0.30 if you use its phone line; before GST",
+    summary:
+      "A hosted platform for inbound and outbound AI phone calls in 10 Indian languages and Hinglish, with prompt or node-based flows, CSV campaigns, webhooks, and separate TTS, STT, and LLM APIs.",
+    bestFor:
+      "Indian businesses that want INR per-minute billing with speech and language models included in the rate.",
+    sourceUrl: "https://voice.miraiminds.co/",
+    pricingUrl: "https://voice.miraiminds.co/pricing",
   },
   {
     slug: "vapi",
