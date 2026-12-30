@@ -225,7 +225,7 @@ export const alternatives = [
     market: "India-first",
     model: "Hosted all-in-one",
     priceNote:
-      "₹5/min pay as you go with phone line; ₹1/min on a ₹1,50,000/month commitment, plus ₹0.30 line and ₹0.20 call insights; before GST",
+      "₹5/min pay as you go with phone line; ₹1/min on a ₹1,50,000/month commitment, plus ₹0.20 call insights (on by default) and ₹0.30 if you use its phone line; before GST",
     summary:
       "A hosted platform for inbound and outbound AI phone calls in 10 Indian languages and Hinglish, with prompt or node-based flows, CSV campaigns, webhooks, and separate TTS, STT, and LLM APIs.",
     bestFor:
